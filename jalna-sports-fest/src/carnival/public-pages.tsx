@@ -74,7 +74,9 @@ function Rules({ live, SportMark }: Pick<Props, 'live' | 'SportMark'>) {
       <summary><SportMark sport={sport.name} /><span>{tr(sport.name)}</span><Plus size={19} /></summary>
       <div className="rules-content">
         {sport.desc && <p>{tr(sport.desc)}</p>}
+        {/* Temporarily hidden; keep the backend-driven match formats for later.
         {sport.format.length > 0 && <><h4>{tr('Match formats')}</h4><ul className="public-formats">{sport.format.map((format, index) => <li key={`${index}-${format}`}>{tr(format)}</li>)}</ul></>}
+        */}
         {sport.categoryDetails.map(category => <section className="published-rule" key={category.event}>
           <h4>{tr(category.name)}</h4>
           {category.approved !== null && <span className="badge">{tr(category.approved ? 'Approved' : 'Draft / needs approval')}</span>}
