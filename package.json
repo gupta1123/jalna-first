@@ -4,9 +4,11 @@
   "private": true,
   "workspaces": [
     "my-jalna",
-    "jalna-investment"
+    "jalna-investment",
+    "jalna-sports-fest"
   ],
   "scripts": {
+    "preview": "astro preview --config astro.preview.config.mjs --host 127.0.0.1 --port 4321",
     "build": "node scripts/build-sites.mjs"
   },
   "overrides": {

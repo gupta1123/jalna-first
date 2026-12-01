@@ -1,0 +1,26 @@
+---
+import '../carnival/globals.css';
+import App from '../carnival/App';
+
+// Every page of the Jalna Sports Carnival section. The app itself picks the page from the address, as the carnival site does.
+export function getStaticPaths() {
+  const routes = [undefined, 'about', 'sports', 'schedule', 'rules', 'workflow', 'privacy', 'mobile-app', 'register', 'login', 'dashboard'];
+  return routes.map((slug) => ({ params: { slug } }));
+}
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Let Jalna play. Eight sports, one city. 8–10 January 2027 at Krida Sankul, Jalna." />
+    <meta name="theme-color" content="#093C54" />
+    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+    <title>Jalna Sports Carnival · Season 1</title>
+  </head>
+  <body class="antialiased">
+    <App client:only="react" />
+    <noscript>Jalna Sports Carnival · 8–10 January 2027 · Krida Sankul, Jalna. Please turn on JavaScript to see sports, fees, fixtures and results.</noscript>
+  </body>
+</html>

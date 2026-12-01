@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore upcoming Jalna First events and initiatives in Jalna, Maharashtra.">
+<meta name="description" content="Discover the upcoming Jalna Sports Carnival and revisit past Jalna First events, including the Industrial Summit.">
 <meta name="theme-color" content="#093C54">
 <link rel="icon" type="image/png" sizes="256x256" href="/JFfavicon.png">
 <link rel="apple-touch-icon" href="/JFfavicon.png">
@@ -37,13 +37,23 @@ h1{max-width:12ch;margin:16px 0 0;font:400 clamp(50px,6.8vw,82px)/.96 var(--disp
 h1 em{color:var(--teal);font-style:italic}
 .intro{max-width:62ch;margin:18px 0 0;color:var(--ink-soft);font-size:clamp(16px,1.35vw,18px)}
 .events{padding:0 0 clamp(64px,7vw,92px)}
+.events-past{padding-top:clamp(36px,5vw,60px);border-top:1px solid var(--line)}
+.section-heading{max-width:980px;margin:0 auto 20px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.section-heading h2{margin:0;font:400 clamp(28px,3vw,36px)/1.1 var(--display);letter-spacing:-.02em}
+.section-heading p{margin:0;color:var(--ink-soft);font-size:14px}
 .event-card{position:relative;display:grid;grid-template-columns:280px 1fr;max-width:980px;margin-inline:auto;border:1.5px solid var(--navy);border-radius:16px;background:var(--white);overflow:hidden;text-decoration:none;box-shadow:7px 8px 0 var(--teal);transition:transform .2s,box-shadow .2s}
 .event-card:hover{transform:translate(-3px,-3px);box-shadow:12px 13px 0 var(--teal)}
+.event-card:focus-visible{outline:3px solid var(--teal);outline-offset:6px}
+.event-card-past{box-shadow:7px 8px 0 var(--teal-soft)}
+.event-card-past:hover{box-shadow:12px 13px 0 var(--teal-soft)}
 .event-visual{min-height:240px;padding:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--teal-soft),var(--paper))}
 .event-visual img{width:min(100%,245px);mix-blend-mode:multiply}
+.event-visual.photo{padding:0;position:relative;min-height:260px}
+.event-visual.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 .event-copy{position:relative;padding:25px 30px;display:flex;flex-direction:column;justify-content:center}
-.event-label{margin:0;color:var(--teal);font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
-h2{margin:10px 0 0;font:400 clamp(32px,3.6vw,44px)/1 var(--display);letter-spacing:-.02em}
+.event-label{margin:0;padding-right:90px;color:var(--teal);font:500 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.event-card-past .event-label{color:var(--ink-soft)}
+.event-title{margin:10px 0 0;font:400 clamp(32px,3.6vw,44px)/1 var(--display);letter-spacing:-.02em}
 .event-desc{max-width:62ch;margin:11px 0 0;color:var(--ink-soft);font-size:14.5px;line-height:1.5}
 .meta{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border:1px solid var(--line)}
 .meta div{padding:10px 12px;border-right:1px solid var(--line)}
@@ -51,24 +61,28 @@ h2{margin:10px 0 0;font:400 clamp(32px,3.6vw,44px)/1 var(--display);letter-spaci
 .meta span{display:block;color:rgba(9,60,84,.48);font:500 9px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
 .meta b{display:block;margin-top:6px;font:400 16px/1.2 var(--display)}
 .view{position:absolute;top:24px;right:28px;display:inline-flex;align-items:center;gap:7px;color:var(--navy);font-size:12.5px;font-weight:700}
-.view i{font-style:normal;color:var(--teal-soft)}
+.view i{font-style:normal;color:var(--teal)}
 .footer{padding:32px 0;border-top:1px solid var(--line);color:var(--ink-soft);font-size:14px}
 .footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:760px){
   .header-inner{min-height:80px}.brand{left:18px;top:9px;width:150px;height:62px}
   .back{padding:10px 14px;font-size:13px}.hero{padding:40px 0 28px}
+  .section-heading{max-width:540px;align-items:flex-start;flex-direction:column;gap:6px}
   .event-card{grid-template-columns:1fr;max-width:540px}.event-visual{min-height:155px;padding:20px}
+  .event-visual.photo{min-height:190px}
   .event-visual img{width:min(100%,260px)}
+  .event-label{padding-right:0}
   .event-copy{padding:22px 20px 24px}.view{position:static;align-self:flex-start;margin-top:14px;padding:8px 12px;border-radius:999px;background:var(--navy);color:#fff}
   .meta{grid-template-columns:1fr 1fr}.meta div{padding:10px;border-bottom:0}.meta div:nth-child(2){border-right:0}.meta div:last-child{grid-column:1 / -1;border-top:1px solid var(--line)}
 }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.back,.event-card{transition:none}}
 </style>
 </head>
 <body>
 <header class="header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="Jalna First home"><img src="/JFlogo.png" alt="Jalna First"></a>
-    <a class="back" href="/">← Jalna First</a>
+    <a class="brand" href="/jalna-first/" aria-label="Jalna First home"><img src="/JFlogo.png" alt="Jalna First"></a>
+    <a class="back" href="/jalna-first/">← Jalna First</a>
   </div>
 </header>
 
@@ -77,26 +91,55 @@ h2{margin:10px 0 0;font:400 clamp(32px,3.6vw,44px)/1 var(--display);letter-spaci
     <div class="wrap">
       <p class="eyebrow">Jalna First initiatives</p>
       <h1>Upcoming <em>events</em>.</h1>
-      <p class="intro">Explore upcoming forums and initiatives designed to connect Jalna's citizens, industries, institutions and decision-makers around the city's next phase of growth.</p>
+      <p class="intro">Discover what's next for Jalna's community, from sport and competition to forums that connect the city. Explore upcoming events and revisit our past initiatives.</p>
     </div>
   </section>
 
-  <section class="events" aria-label="Upcoming events">
+  <section class="events" aria-labelledby="upcoming-heading">
     <div class="wrap">
-      <a class="event-card" href="/industrial-summit/" aria-label="View Jalna Industrial Summit 2026">
+      <div class="section-heading">
+        <h2 id="upcoming-heading">Upcoming events</h2>
+        <p>Your next chance to take part.</p>
+      </div>
+      <a class="event-card" href="/sports-fest/" aria-label="View Jalna Sports Carnival 2027">
+        <div class="event-visual photo">
+          <img src="/sports-fest/court.jpg" alt="Basketball court and hoop at the Jalna Sports Carnival" width="800" height="533">
+        </div>
+        <div class="event-copy">
+          <p class="event-label">Upcoming · Sports &amp; community</p>
+          <h3 class="event-title">Jalna Sports Carnival 2027</h3>
+          <p class="event-desc">One city. Eight sports. A stage for every champion. Cricket, football, basketball, lawn tennis, kho-kho, chess, archery and table tennis, with Under-14, Under-17 and open categories.</p>
+          <div class="meta" aria-label="Sports event details">
+            <div><span>Date</span><b id="sf-date">8–10 January 2027</b></div>
+            <div><span>Registration</span><b id="sf-reg">26 Nov – 25 Dec 2026</b></div>
+            <div><span>Venue</span><b id="sf-venue">Krida Sankul, Jalna</b></div>
+          </div>
+          <span class="view">View event <i aria-hidden="true">→</i></span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="events events-past" aria-labelledby="past-heading">
+    <div class="wrap">
+      <div class="section-heading">
+        <h2 id="past-heading">Past events</h2>
+        <p>Explore previous Jalna First initiatives.</p>
+      </div>
+      <a class="event-card event-card-past" href="/industrial-summit/" aria-label="View past event: Jalna Industrial Summit 2026">
         <div class="event-visual">
           <img src="/industrial-summit/industrial-summit-logo.png" alt="Industrial Summit 2026 — Jalna, The Gateway to Growth">
         </div>
         <div class="event-copy">
-          <p class="event-label">Upcoming · Industrial growth</p>
-          <h2>Jalna Industrial Summit 2026</h2>
+          <p class="event-label">Past event · Industrial growth</p>
+          <h3 class="event-title">Jalna Industrial Summit 2026</h3>
           <p class="event-desc">A focused platform built around Jalna's established steel, seed and feed economy, its Multi-Modal Logistics Park, investor tailwinds and the next opportunities in manufacturing.</p>
           <div class="meta" aria-label="Event details">
             <div><span>Date</span><b>3 September 2026</b></div>
-            <div><span>Time</span><b>9:00 AM - 3:00 PM</b></div>
-            <div><span>Venue</span><b>The Fern Hotel, Jalna</b></div>
+            <div><span>Time</span><b>9:00 AM – 2:30 PM</b></div>
+            <div><span>Venue</span><b>Hotel Siddharth The Fern, Jalna</b></div>
           </div>
-          <span class="view">View event <i>→</i></span>
+          <span class="view">View event <i aria-hidden="true">→</i></span>
         </div>
       </a>
     </div>
@@ -106,5 +149,32 @@ h2{margin:10px 0 0;font:400 clamp(32px,3.6vw,44px)/1 var(--display);letter-spaci
 <footer class="footer">
   <div class="wrap"><span>Jalna First Citizen Forum</span><span>Jalna, Maharashtra</span></div>
 </footer>
+<script is:inline>
+// Use the same public event details as the Sports Carnival landing page.
+(function(){
+  var api='https://jalnafirst-d1c348495722.herokuapp.com/api/carnival/v1/public/event';
+  fetch(api,{credentials:'omit'}).then(function(response){
+    return response.ok?response.json():null;
+  }).then(function(data){
+    if(!data||!data.event)return;
+    var event=data.event;
+    var range=function(start,end,options){
+      var formatter=new Intl.DateTimeFormat('en-IN',Object.assign({timeZone:'Asia/Kolkata'},options));
+      return formatter.formatRange?formatter.formatRange(start,end):formatter.format(start)+' – '+formatter.format(end);
+    };
+    var set=function(id,value){var element=document.getElementById(id);if(element&&value)element.textContent=value};
+    if(event.dates&&event.dates.start){
+      var start=new Date(event.dates.start+'T12:00:00+05:30');
+      var end=new Date((event.dates.end||event.dates.start)+'T12:00:00+05:30');
+      if(!isNaN(start.getTime())&&!isNaN(end.getTime()))set('sf-date',range(start,end,{day:'numeric',month:'long',year:'numeric'}));
+    }
+    if(event.registration&&event.registration.opensAt&&event.registration.closesAt){
+      var opens=new Date(event.registration.opensAt),closes=new Date(event.registration.closesAt);
+      if(!isNaN(opens.getTime())&&!isNaN(closes.getTime()))set('sf-reg',range(opens,closes,{day:'numeric',month:'short',year:'numeric'}));
+    }
+    if(event.venue&&event.venue.name)set('sf-venue',[event.venue.name,event.venue.city].filter(Boolean).join(', '));
+  }).catch(function(){/* Keep the supplied event details if the public API is unavailable. */});
+})();
+</script>
 </body>
 </html>

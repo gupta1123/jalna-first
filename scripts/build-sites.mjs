@@ -7,6 +7,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sites = [
   { name: 'my-jalna', output: '' },
   { name: 'jalna-investment', output: 'industrial-summit' },
+  { name: 'jalna-sports-fest', output: 'sports-fest' },
 ];
 
 for (const site of sites) {
@@ -29,4 +30,4 @@ for (const site of sites) {
   await cp(join(root, site.name, 'dist'), destination, { recursive: true });
 }
 
-console.log('Combined site ready: / for Jalna First, /events for Upcoming Events and /industrial-summit for the Jalna Industrial Summit.');
+console.log('Combined site ready: / and /events for Upcoming and Past Events, /jalna-first for Jalna First, /industrial-summit for the Industrial Summit and /sports-fest for the Sports Carnival.');

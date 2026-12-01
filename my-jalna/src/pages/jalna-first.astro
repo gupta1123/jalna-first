@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jalna First Citizen Forum brings citizens, businesses, institutions and authorities together for civic awareness, collaboration and positive action in Jalna.">
+<meta name="theme-color" content="#093C54">
+<link rel="icon" type="image/png" sizes="256x256" href="/JFfavicon.png">
+<link rel="apple-touch-icon" href="/JFfavicon.png">
+<title>Jalna First Citizen Forum — A Collective Vision for a Progressive City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap" rel="stylesheet">
+
+<style is:global>
+/* ═══════════ BRAND TOKENS — sampled from the JFCF logo ═══════════ */
+:root{
+  --navy:#093C54;  --navy-8:#0C4A66;  --navy-6:#166080;
+  --teal:#0DA1A7;  --teal-7:#0B8A90;  --teal-4:#48B8BD;
+  --teal-3:#71C8CC; --teal-2:#99D7DA; --teal-1:#C2E7E9; --teal-05:#D6EFF0;
+  --mist:#EFF9F9;  --paper:#F5FBFB;  --white:#FFFFFF;
+
+  --n72:rgba(9,60,84,.72); --n56:rgba(9,60,84,.56); --n40:rgba(9,60,84,.40);
+  --n16:rgba(9,60,84,.16); --n08:rgba(9,60,84,.08);
+
+  --dsp:"Instrument Serif",Georgia,serif;
+  --body:"Instrument Serif",Georgia,serif;
+  --mono:"Instrument Serif",Georgia,serif;
+  --deva:"Tiro Devanagari Marathi","Instrument Serif",serif;
+
+  --wrap:min(1200px,90vw);
+  --pad:clamp(76px,9vw,132px);
+  --head:128px;
+  --r:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--navy);font:400 17px/1.72 var(--body);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+svg,img{display:block;max-width:100%}
+a{color:inherit}
+section[id]{scroll-margin-top:var(--head)}
+
+/* ═══════════ TYPE ═══════════ */
+h1,h2,h3,h4{margin:0}
+.h2{font:400 clamp(33px,4.3vw,60px)/1.05 var(--dsp);letter-spacing:-.018em}
+.h2 em{font-style:italic;color:var(--teal)}
+.two-line-title{font-size:clamp(24px,7.8vw,60px)}
+.two-line-title > span{display:block;white-space:nowrap}
+.h3{font:400 clamp(20px,1.8vw,25px)/1.22 var(--dsp);letter-spacing:-.012em}
+.lede{font-size:clamp(16px,1.15vw,18.5px);color:var(--n72);max-width:58ch}
+.marathi{font-family:var(--deva)}
+.tag{display:inline-flex;align-items:center;gap:12px;font:400 11px/1 var(--mono);
+  letter-spacing:.2em;text-transform:uppercase;color:var(--teal-7)}
+.tag::before{content:"";width:32px;height:2px;border-radius:2px;background:var(--teal);order:-1}
+.tag i{font-style:normal;color:var(--n40)}
+.tag.inv{color:var(--teal-2)}
+.tag.inv::before{background:var(--teal-3)}
+
+.wrap{width:var(--wrap);margin-inline:auto}
+.sec{padding-block:var(--pad);position:relative}
+
+/* ═══════════ BUTTONS ═══════════ */
+.btn{display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;
+  font:600 14.5px/1 var(--body);padding:16px 28px;border-radius:100px;border:2px solid var(--navy);
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s}
+.btn svg{transition:transform .18s}
+.btn:hover svg{transform:translateX(4px)}
+.b-teal{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 4px 0 var(--navy)}
+.b-teal:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--navy)}
+.b-navy{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 0 var(--teal)}
+.b-navy:hover{transform:translateY(-3px);box-shadow:0 7px 0 var(--teal)}
+.b-line{background:transparent;color:var(--navy)}
+.b-line:hover{background:var(--navy);color:#fff}
+.b-white{background:#fff;border-color:#fff;color:var(--navy)}
+.b-white:hover{transform:translateY(-3px)}
+.b-linew{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.b-linew:hover{background:#fff;color:var(--navy);border-color:#fff}
+
+/* ═══════════ HEADER ═══════════ */
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--teal);z-index:200;width:0}
+.head{position:sticky;top:0;z-index:150;background:var(--paper)}
+.htop{display:flex;align-items:center;gap:24px;height:76px}
+.logo{display:flex;align-items:center;gap:13px;text-decoration:none;margin-right:auto}
+.head .logo{position:absolute;left:clamp(20px,2.6vw,52px);top:6px;width:166px;height:68px;overflow:hidden;contain:paint;flex:none;background:url('/JFlogo.png') left top/100% auto no-repeat}
+.head .logo-img{display:none}
+.site-switch{flex:none;margin-left:auto;text-decoration:none;padding:11px 18px;border:1.5px solid var(--n16);border-radius:100px;
+  font:600 12px/1 var(--body);color:var(--n72);transition:background .18s,color .18s,border-color .18s}
+.site-switch:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.hcta{padding:12px 22px;font-size:13.5px}
+.mobile-actions{display:none}
+.railw{border-top:1px solid var(--n16);border-bottom:1px solid var(--n16);background:var(--paper)}
+.rail{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:9px 0}
+.rail::-webkit-scrollbar{display:none}
+.rail a{position:relative;z-index:2;flex:none;text-decoration:none;padding:9px 17px;border-radius:100px;
+  font:500 13.5px/1 var(--body);color:var(--n56);white-space:nowrap;display:flex;align-items:center;gap:9px;
+  transition:color .28s}
+.rail a em{font:400 10px/1 var(--mono);font-style:normal;opacity:.65}
+.rail a:hover{color:var(--navy)}
+.rail a.on{color:#fff}
+.ind{position:absolute;z-index:1;top:9px;left:0;height:34px;border-radius:100px;background:var(--navy);
+  transition:transform .42s cubic-bezier(.65,.05,.15,1),width .42s cubic-bezier(.65,.05,.15,1)}
+
+/* ═══════════ HERO ═══════════ */
+.hero{padding-top:clamp(40px,5vw,72px);padding-bottom:0;overflow:hidden}
+.hg{display:grid;grid-template-columns:1fr 1.34fr;gap:clamp(24px,3vw,46px);align-items:center}
+.hg>div:last-child{margin-right:-5vw}
+.hg>div:last-child :is(svg,img){width:100%;height:auto}
+.hero h1{margin:24px 0 0;font-family:var(--dsp);font-weight:400;letter-spacing:-.024em}
+.hero .l1{display:block;font-size:clamp(50px,7.2vw,104px);line-height:.96}
+.hero .l2{display:block;font-size:clamp(27px,3.5vw,50px);line-height:1.1;color:var(--teal);
+  letter-spacing:-.02em;margin-top:6px}
+.hero .l2 em{font-style:italic;position:relative;z-index:1}
+.hero .l2 em::after{content:"";position:absolute;z-index:-1;inset:auto 0 .07em 0;height:.22em;
+  border-radius:100px;background:var(--teal-2);transform:scaleX(0);transform-origin:left;
+  animation:swipe .8s cubic-bezier(.2,.75,.3,1) 1.1s forwards}
+@keyframes swipe{to{transform:scaleX(1)}}
+.hero p{margin:24px 0 0}
+.hero-purpose{max-width:59ch;color:var(--n72);font-size:clamp(15px,1.15vw,18px);line-height:1.65}
+.hero-purpose em{color:var(--teal-7);font-style:normal;font-weight:500}
+.hmr{margin-top:22px;padding-left:20px;border-left:3px solid var(--teal);border-radius:2px;
+  font-size:clamp(17px,1.5vw,20px);max-width:36ch}
+.hmr b{color:var(--teal-7);font-weight:400;font-style:italic}
+
+/* ═══════════ TICKER ═══════════ */
+.marq{background:var(--navy);color:#fff;overflow:hidden}
+.marqin{display:flex;width:max-content;animation:slide 44s linear infinite}
+.marq span{display:flex;align-items:center;gap:30px;padding:0 15px;height:54px;white-space:nowrap;
+  font:400 11.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--teal-2)}
+.marq span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none}
+.marq .mr{font-family:var(--deva);letter-spacing:.02em;text-transform:none;font-size:17px;color:#fff}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ═══════════ ABOUT ═══════════ */
+.ab{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(30px,5vw,80px);align-items:start}
+.ab-l{position:sticky;top:calc(var(--head) + 26px)}
+.ab-b p{margin:0 0 20px;color:var(--n72)}
+.ab-b p.first{font-size:20.5px;color:var(--navy);line-height:1.55}
+.pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+.pill{font:500 13.5px/1 var(--body);padding:11px 18px;border-radius:100px;background:var(--white);
+  border:1.5px solid var(--n16);display:flex;align-items:center;gap:9px;color:var(--navy);cursor:pointer;
+  transition:background .18s,color .18s,border-color .18s,transform .18s}
+.pill i{width:8px;height:8px;border-radius:50%;flex:none;font-style:normal;background:var(--teal)}
+.pill:hover{border-color:var(--teal);transform:translateY(-2px)}
+.pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.pill.on i{background:var(--teal-3)}
+.about-panels{margin-top:18px}
+.about-panel{padding:22px 24px;border:1.5px solid var(--n16);border-left:4px solid var(--teal);
+  border-radius:0 14px 14px 0;background:var(--mist);animation:panel-in .24s ease both}
+.about-panel[hidden]{display:none}
+.about-panel h3{margin:0 0 8px;font:400 25px/1.15 var(--dsp)}
+.about-panel p{margin:0;color:var(--n72)}
+.about-panel ul{margin:15px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.about-panel li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.5;color:var(--n72)}
+.about-panel li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--teal)}
+@keyframes panel-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.badge8{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:10px 16px;
+  border-radius:100px;background:var(--teal-05);border:1.5px solid var(--teal-2);
+  font:400 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal-7)}
+
+/* ═══════════ VERTICALS ═══════════ */
+.band{background:var(--mist)}
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.4vw,20px);margin-top:44px}
+.vc{position:relative;background:var(--white);border:1.5px solid var(--n16);border-radius:18px;
+  padding:26px 26px 28px;transition:transform .22s,box-shadow .22s,border-color .22s}
+.vc:hover{transform:translateY(-4px);border-color:var(--navy);box-shadow:0 8px 0 var(--teal-1)}
+.vc .no{position:absolute;top:22px;right:24px;font:400 10px/1 var(--mono);letter-spacing:.16em;
+  color:var(--n40)}
+.vc figure{margin:0 0 20px;width:74px}
+.vc figure svg{width:74px;height:74px}
+.vc h3{margin:0 0 9px;font-size:clamp(18px,1.4vw,20.5px);letter-spacing:-.008em;max-width:20ch}
+.vc p{margin:0;font-size:14.5px;line-height:1.62;color:var(--n72)}
+.vc-cta{background:var(--navy);border-color:var(--navy);display:flex;flex-direction:column;
+  justify-content:center}
+.vc-cta:hover{box-shadow:0 8px 0 var(--teal)}
+.vc-cta h3{color:#fff}
+.vc-cta p{color:rgba(255,255,255,.72)}
+.vc-cta .btn{align-self:flex-start;margin-top:22px;padding:13px 22px;font-size:13.5px}
+
+/* ═══════════ OBJECTIVES ═══════════ */
+.obj{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,72px);align-items:start}
+.obj-l{position:sticky;top:calc(var(--head) + 26px)}
+.acc{border-top:2px solid var(--navy)}
+.ai{border-bottom:1.5px solid var(--n16)}
+.ai:last-child{border-bottom:2px solid var(--navy)}
+.ah{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;width:100%;
+  background:none;border:0;cursor:pointer;padding:22px 4px;text-align:left;font:inherit;color:inherit;
+  transition:padding-left .2s}
+.ah:hover{padding-left:12px}
+.ah .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal-05);
+  border:1.5px solid var(--teal-2);font:400 12px/1 var(--mono);color:var(--teal-7);transition:.2s}
+.ai.on .ah .n{background:var(--teal);border-color:var(--teal);color:#fff}
+.ah h3{margin:0}
+.ah .pm{width:22px;height:22px;position:relative;flex:none}
+.ah .pm::before,.ah .pm::after{content:"";position:absolute;background:var(--navy);border-radius:2px;
+  transition:transform .25s,opacity .25s}
+.ah .pm::before{inset:10px 0 10px 0;height:2px}
+.ah .pm::after{inset:0 10px 0 10px;width:2px}
+.ai.on .ah .pm::after{transform:scaleY(0);opacity:0}
+.ap{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.ap ul{list-style:none;margin:0;padding:0 0 26px 52px}
+.ap li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:9px 0;
+  font-size:15.5px;color:var(--n72);line-height:1.6}
+.ap li svg{margin-top:6px;flex:none}
+
+/* ═══════════ APP ═══════════ */
+.app-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,72px);align-items:center}
+.app-art-new{margin:0;display:flex;align-items:center;justify-content:center}
+.app-art-new img{display:block;width:100%;height:auto;max-width:540px}
+.app-art-old{display:none}
+.qr-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,20px);margin-top:32px;max-width:430px}
+.qr{border:2px solid var(--navy);border-radius:var(--r);background:var(--white);padding:18px 18px 16px;
+  display:flex;flex-direction:column;align-items:center;gap:12px;color:inherit;text-decoration:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s}
+.qr:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--teal)}
+.qr .store{font:500 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.qr-slot{width:100%;aspect-ratio:1/1;background:#fff;border:1.5px dashed var(--n16);border-radius:8px}
+.qr-slot img{width:100%;height:100%;object-fit:contain;display:block}
+.qr .qr-sub{font-size:12.5px;color:var(--n40)}
+.qr .qr-download{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.qr-note{margin:20px 0 0;font:400 12.5px/1.6 var(--mono);color:var(--n40)}
+
+/* ═══════════ JOIN ═══════════ */
+.jg{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.8vw,24px);margin-top:50px}
+.jc{border:2px solid var(--navy);border-radius:var(--r);background:var(--white);padding:clamp(24px,2.4vw,32px);
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
+.jc:hover{transform:translateY(-5px);box-shadow:0 10px 0 var(--navy)}
+.jc svg{width:56px;height:56px;margin-bottom:22px}
+.jc .lab{font:400 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-7);
+  margin-bottom:12px}
+.jc h3{margin-bottom:10px}
+.jc p{margin:0;font-size:15px;color:var(--n72)}
+
+/* ═══════════ FINAL ═══════════ */
+.fin{background:var(--teal);color:#fff;text-align:center;position:relative;overflow:hidden}
+.fin .h2{color:#fff;font-size:clamp(36px,5.2vw,74px);line-height:1.04;max-width:16ch;margin-inline:auto}
+.fin .h2 em{color:var(--navy);font-style:italic}
+.fin p{color:rgba(255,255,255,.86);max-width:56ch;margin:24px auto 0}
+.fin .bcz{font:italic 400 clamp(21px,2.4vw,32px)/1.3 var(--dsp);margin-top:30px}
+.fin .blob{position:absolute;pointer-events:none;opacity:.16}
+
+/* ═══════════ FOOTER ═══════════ */
+.foot{background:var(--navy);color:#fff;padding:clamp(56px,6vw,84px) 0 32px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(26px,4vw,56px)}
+.foot .logo{display:inline-flex;width:220px;aspect-ratio:1056/430;overflow:hidden;align-items:flex-start}
+.foot .logo-img{display:block;width:100%;height:auto;filter:brightness(0) invert(1);opacity:.95}
+.ftag{font:italic 400 20px/1.35 var(--dsp);color:var(--teal-3);margin:18px 0 0}
+.fdesc{font-size:14.5px;color:rgba(255,255,255,.62);margin:14px 0 0;max-width:34ch}
+.foot h4{font:400 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--teal-3);
+  margin-bottom:20px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{margin-bottom:12px}
+.foot a{font-size:14.5px;color:rgba(255,255,255,.8);text-decoration:none;transition:color .16s}
+.foot a:hover{color:var(--teal-3)}
+.flegal{margin-top:clamp(40px,5vw,64px);padding-top:26px;border-top:1px solid rgba(255,255,255,.16);
+  display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;
+  font:400 12px/1.7 var(--mono);color:rgba(255,255,255,.5)}
+
+.top{position:fixed;right:22px;bottom:22px;z-index:140;width:50px;height:50px;border-radius:50%;
+  background:var(--navy);color:#fff;border:2px solid #fff;display:grid;place-items:center;cursor:pointer;
+  opacity:0;transform:translateY(14px);pointer-events:none;transition:.3s}
+.top.show{opacity:1;transform:none;pointer-events:auto}
+.top:hover{background:var(--teal)}
+
+/* ═══════════ MOTION ═══════════ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.7,.3,1),transform .75s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+.anim{opacity:0;transform:translateY(22px);animation:rise .85s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.31s}.d4{animation-delay:.44s}.d5{animation-delay:.58s}
+.al{opacity:0;animation:rise .95s cubic-bezier(.2,.7,.3,1) forwards}
+.a1{animation-delay:.2s}.a2{animation-delay:.4s}.a3{animation-delay:.6s}.a4{animation-delay:.8s}
+.spin{animation:spin 90s linear infinite;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 5s ease-in-out infinite}
+.bob2{animation:bob 5s ease-in-out 1.4s infinite}
+.bob3{animation:bob 5s ease-in-out 2.6s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+
+
+/* ══ hero panorama ══ */
+.plx{will-change:transform}
+#sunring{transform-origin:940px 168px;animation:spin 80s linear infinite}
+.smoke{animation:puff 7s ease-in-out infinite}
+.smoke2{animation:puff 7s ease-in-out 1.1s infinite}
+@keyframes puff{0%,100%{transform:translate(0,0);opacity:.7}50%{transform:translate(7px,-13px);opacity:.32}}
+#truck{animation:drive 22s linear infinite}
+@keyframes drive{from{transform:translateX(-260px)}to{transform:translateX(1300px)}}
+#birds{animation:fly 26s linear infinite}
+@keyframes fly{from{transform:translate(-140px,18px)}to{transform:translate(1320px,-34px)}}
+.al.a1{animation-delay:.2s}.al.a2{animation-delay:.4s}.al.a3{animation-delay:.6s}
+.al.a4{animation-delay:.8s}.al.a5{animation-delay:1s}.al.a6{animation-delay:1.2s}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media(max-width:1040px){
+  :root{--head:176px}
+  .hg,.ab,.obj,.app-grid{grid-template-columns:1fr}
+  .hg>div:last-child{margin-right:0}
+  .ab-l,.obj-l{position:static}
+  .vg,.jg{grid-template-columns:repeat(2,1fr)}
+  .hcta,.site-switch{display:none}
+  .mobile-actions{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:5px 0 11px;background:var(--paper)}
+  .mobile-actions .btn{width:100%;min-height:46px;justify-content:center;overflow:hidden;padding:11px 9px;font-size:12.5px;white-space:nowrap;text-overflow:ellipsis}
+  .fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:660px){
+  body{font-size:16px}
+  .head .logo{left:18px;top:8px;width:145px;height:60px}
+  .foot .logo{width:200px}
+  .vg,.jg,.fg{grid-template-columns:1fr}
+  .qr-row{grid-template-columns:1fr;max-width:290px;margin-inline:auto}
+  .hero .l1{font-size:clamp(44px,13vw,72px)}
+  .ap ul{padding-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .rv,.anim,.al{opacity:1;transform:none}
+  .plx{transform:none!important}
+  .hero .l2 em::after{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<!-- ═══════ shared logo mark ═══════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="jfmark">
+    <g transform="rotate(0)"><g transform="translate(40,-40)"><path d="M-83.44,83.44 L0,0 A24,24 0 1 1 -12.00,20.78" fill="none" stroke="#093C54" stroke-width="22" stroke-linecap="round"/></g></g>
+    <g transform="rotate(90)"><g transform="translate(40,-40)"><path d="M-83.44,83.44 L0,0 A24,24 0 1 1 -12.00,20.78" fill="none" stroke="#0DA1A7" stroke-width="22" stroke-linecap="round"/></g></g>
+    <g transform="rotate(180)"><g transform="translate(40,-40)"><path d="M-83.44,83.44 L0,0 A24,24 0 1 1 -12.00,20.78" fill="none" stroke="#093C54" stroke-width="22" stroke-linecap="round"/></g></g>
+    <g transform="rotate(270)"><g transform="translate(40,-40)"><path d="M-83.44,83.44 L0,0 A24,24 0 1 1 -12.00,20.78" fill="none" stroke="#0DA1A7" stroke-width="22" stroke-linecap="round"/></g></g>
+    <circle cx="0" cy="-100" r="11" fill="#0DA1A7"/><circle cx="100" cy="0" r="11" fill="#093C54"/>
+    <circle cx="0" cy="100" r="11" fill="#0DA1A7"/><circle cx="-100" cy="0" r="11" fill="#093C54"/>
+  </g>
+</defs></svg>
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="head">
+  <div class="wrap htop">
+    <a class="logo" href="#home" aria-label="Jalna First home">
+      <img class="logo-img" src="/JFlogo.png" alt="Jalna First — Change Begins With Action">
+    </a>
+    <a class="site-switch" href="/">Upcoming Events ↗</a>
+    <a class="btn b-teal hcta" href="#join">Join the forum</a>
+  </div>
+  <div class="wrap mobile-actions" aria-label="Quick action">
+    <a class="btn b-line" href="/">Upcoming Events</a>
+    <a class="btn b-teal" href="#join">Join the forum</a>
+  </div>
+  <div class="railw">
+    <nav class="wrap rail" id="rail" aria-label="Sections">
+      <span class="ind" id="ind" aria-hidden="true"></span>
+      <a href="#home" class="on"><em>01</em>Home</a>
+      <a href="#about"><em>02</em>About JFCF</a>
+      <a href="#verticals"><em>03</em>Our verticals</a>
+      <a href="#app"><em>04</em>My Jalna App</a>
+      <a href="#join"><em>05</em>Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+<!-- ═══════ 01 · HERO ═══════ -->
+<section class="sec hero">
+  <div class="wrap hg">
+    <div>
+      <p class="tag anim d1">Jalna First Citizen Forum</p>
+      <h1>
+        <span class="l1 anim d2">Jalna First.</span>
+        <span class="l2 anim d3">Change begins with <em>action.</em></span>
+      </h1>
+      <p class="hero-purpose anim d4">To unite citizens, industry, and government in building a cleaner, healthier, and progressive Jalna — where <em>world-class infrastructure, innovative enterprises, quality education, vibrant sports, and sustainable living</em> come together to create a thriving city we are all proud to call home.</p>
+      <p class="hmr marathi anim d5">आपलं शहर. आपली जबाबदारी. आपलं भविष्य.<br><b>कारण पहिलं जालना!</b></p>
+    </div>
+
+    <div class="hero-bridge anim d4">
+      <img src="/hero-bridge.svg" alt="A suspension bridge connecting citizens and government across five Jalna First focus areas: city infrastructure, industry infrastructure, education, healthcare and sports.">
+    </div>
+
+    {/* Previous hero illustration retained in source for easy rollback.
+    <!-- ─── SIGNATURE: the city rests on the interlock ─── -->
+    <div>
+      <svg viewBox="0 0 1200 640" role="img" aria-label="Illustration of Jalna: orchards, temple and mosque, water tower, apartment blocks, steel mill, gantry crane, logistics containers, a truck on the highway, and citizens in the foreground.">
+        <defs>
+          <clipPath id="hclip"><rect width="1200" height="640"/></clipPath>
+          <pattern id="fld" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="3.5" cy="3.5" r="1.8" fill="#0DA1A7" opacity=".34"/>
+          </pattern>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#093C54" stroke-width="1.6" opacity=".28"/>
+          </pattern>
+        </defs>
+        <g clip-path="url(#hclip)" style="mix-blend-mode:multiply">
+
+          <!-- ── layer 1: sky ── -->
+          <g class="plx al a1" data-d="0.05">
+            <circle cx="940" cy="168" r="104" fill="#0DA1A7" opacity=".82"/>
+            <g id="sunring" fill="none" stroke="#0DA1A7" stroke-width="3.8" opacity=".45">
+              <circle cx="940" cy="168" r="128" stroke-dasharray="18 14"/>
+            </g>
+            <path d="M0 372c140-72 268-38 388-14 132 26 226-28 356-20 138 9 314-24 456-4v78H0Z" fill="#99D7DA" opacity=".55"/>
+            <g id="birds" fill="none" stroke="#093C54" stroke-width="3.4" stroke-linecap="round" opacity=".5">
+              <path d="M0 90c7-8 14-8 20 0M26 76c6-7 12-7 17 0M14 112c5-6 10-6 14 0"/>
+            </g>
+          </g>
+
+          <!-- ── layer 2: skyline ── -->
+          <g class="plx al a2" data-d="0.13" stroke="#093C54" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+            <!-- orchard -->
+            <g fill="none"><path d="M46 440v-34M112 440v-26"/></g>
+            <circle cx="46" cy="392" r="30" fill="#4FC6CB" fill-opacity=".85"/>
+            <circle cx="112" cy="404" r="22" fill="#4FC6CB" fill-opacity=".6"/>
+            <circle cx="38" cy="384" r="4" fill="#0DA1A7" stroke="none"/>
+            <circle cx="56" cy="400" r="4" fill="#0DA1A7" stroke="none"/>
+
+            <!-- temple shikhara -->
+            <path d="M150 440v-52l28-58 28 58v52Z" fill="#FFFFFF"/>
+            <path d="M178 330v-18" fill="none"/>
+            <circle cx="178" cy="307" r="6" fill="#0DA1A7"/>
+            <path d="M164 402h28" fill="none" stroke-width="3.4"/>
+
+            <!-- low block -->
+            <rect x="214" y="368" width="70" height="72" fill="#0C4A66" fill-opacity=".85"/>
+            <path d="M228 384h14v14h-14zM256 384h14v14h-14zM228 412h14v14h-14zM256 412h14v14h-14z" fill="#FFFFFF" stroke-width="2.9"/>
+
+            <!-- mosque dome + minaret -->
+            <path d="M296 440v-44a28 28 0 0 1 56 0v44Z" fill="#E4F2F4"/>
+            <path d="M324 366v-16" fill="none"/>
+            <path d="M310 412h28" fill="none" stroke-width="3.4"/>
+            <rect x="362" y="352" width="17" height="88" fill="#0DA1A7" fill-opacity=".9"/>
+            <path d="M370.5 352v-14" fill="none"/>
+
+            <!-- water tower -->
+            <path d="M406 302h78l-11 40h-56Z" fill="#0C4A66" fill-opacity=".9"/>
+            <path d="M426 342l7 98M464 342l-7 98M431 392h28" fill="none"/>
+
+            <!-- apartments -->
+            <rect x="500" y="322" width="84" height="118" fill="#D6EFF0"/>
+            <path d="M514 340h16v18h-16zM552 340h16v18h-16zM514 374h16v18h-16zM552 374h16v18h-16zM514 408h16v18h-16zM552 408h16v18h-16z" fill="#0C4A66" fill-opacity=".5" stroke-width="2.9"/>
+
+            <!-- steel mill -->
+            <path d="M604 440v-62l38 22v-22l38 22v-26h52v66Z" fill="#0C4A66" fill-opacity=".88"/>
+            <rect x="700" y="292" width="19" height="148" fill="#FFFFFF"/>
+            <rect x="728" y="322" width="19" height="118" fill="#FFFFFF"/>
+            <!-- coil stack -->
+            <circle cx="622" cy="424" r="13" fill="#0DA1A7" fill-opacity=".8"/>
+            <circle cx="652" cy="424" r="13" fill="#0DA1A7" fill-opacity=".8"/>
+            <circle cx="637" cy="400" r="13" fill="#0DA1A7" fill-opacity=".8"/>
+
+            <!-- gantry crane -->
+            <path d="M772 440V318h108v122M760 318h132M826 318v52M812 370h28v22h-28z" fill="none"/>
+            <rect x="812" y="370" width="28" height="22" fill="#0DA1A7" fill-opacity=".85"/>
+
+            <!-- containers -->
+            <rect x="900" y="386" width="92" height="28" fill="#0DA1A7" fill-opacity=".9"/>
+            <rect x="900" y="412" width="92" height="28" fill="#FFFFFF"/>
+            <rect x="998" y="412" width="80" height="28" fill="#0C4A66" fill-opacity=".85"/>
+            <rect x="1006" y="384" width="72" height="28" fill="#FFFFFF"/>
+            <g stroke-width="2.9">
+              <path d="M912 390v20M926 390v20M940 390v20M954 390v20M968 390v20"/>
+              <path d="M912 416v20M926 416v20M940 416v20M954 416v20M968 416v20"/>
+              <path d="M1018 388v20M1032 388v20M1046 388v20"/>
+            </g>
+
+            <!-- far orchard -->
+            <g fill="none"><path d="M1136 440v-30"/></g>
+            <circle cx="1136" cy="396" r="26" fill="#4FC6CB" fill-opacity=".8"/>
+          </g>
+
+          <!-- ── layer 2b: smoke ── -->
+          <g class="al a2" fill="none" stroke="#093C54" stroke-width="3.8" stroke-linecap="round" opacity=".55">
+            <path class="smoke" d="M709 284c-16-14 14-25 0-39-12-12 7-21 7-21"/>
+            <path class="smoke2" d="M737 314c-14-12 12-21 0-33"/>
+          </g>
+
+          <!-- ── layer 3: road + foreground ── -->
+          <g class="plx al a3" data-d="0.24">
+            <rect y="440" width="1200" height="76" fill="#093C54" opacity=".92"/>
+            <path d="M0 478h1200" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="34 30" opacity=".8"/>
+            <rect y="516" width="1200" height="124" fill="#0DA1A7" opacity=".13"/>
+            <rect y="516" width="1200" height="124" fill="url(#fld)" opacity=".55"/>
+            <path d="M0 516h1200" stroke="#093C54" stroke-width="3.8" opacity=".5"/>
+
+            <!-- truck -->
+            <g id="truck" stroke="#093C54" stroke-width="4.2" stroke-linejoin="round">
+              <rect x="0" y="418" width="118" height="56" fill="#FFFFFF"/>
+              <path d="M118 440h40l22 22v12h-62Z" fill="#0C4A66" fill-opacity=".9"/>
+              <path d="M128 444h22l12 14h-34Z" fill="#FFFFFF" stroke-width="3.2"/>
+              <path d="M14 428v36M40 428v36M66 428v36M92 428v36" stroke-width="2.9"/>
+              <circle cx="34" cy="478" r="13" fill="#093C54"/><circle cx="34" cy="478" r="5" fill="#FFFFFF"/>
+              <circle cx="150" cy="478" r="13" fill="#093C54"/><circle cx="150" cy="478" r="5" fill="#FFFFFF"/>
+            </g>
+
+            <!-- citizens -->
+            <g fill="#093C54" stroke="#093C54" stroke-width="4.2" stroke-linecap="round">
+              <g transform="translate(170 516)">
+                <circle cx="0" cy="-92" r="18" stroke="none"/>
+                <path d="M-17-68h34l8 68h-50Z" stroke="none"/>
+                <path d="M-19-64-37-30M19-64 37-92" fill="none" stroke-width="10.5"/>
+              </g>
+              <g transform="translate(300 516)"><g class="bob">
+                <circle cx="0" cy="-100" r="19" stroke="none"/>
+                <path d="M-18-76h36l9 76h-54Z" fill="#0C4A66" stroke="none"/>
+                <path d="M21-74 47-92" fill="none" stroke-width="10.5"/>
+                <rect x="34" y="-166" width="100" height="66" rx="4" fill="#0DA1A7"/>
+                <path d="M50-146h68M50-132h68M50-118h44" stroke-width="4.5" fill="none" stroke="#093C54"/>
+                <path d="M84-100v18" stroke-width="6" fill="none"/>
+              </g>
+              </g><g transform="translate(470 516)">
+                <circle cx="0" cy="-86" r="17" stroke="none"/>
+                <path d="M-16-64h32l7 64h-46Z" fill="#4FC6CB" stroke="none"/>
+                <path d="M-18-60-38-32M18-60 38-32" fill="none" stroke-width="10"/>
+              </g>
+              <g transform="translate(830 516)">
+                <circle cx="0" cy="-96" r="18" stroke="none"/>
+                <path d="M-17-72h34l8 72h-50Z" fill="#0DA1A7" stroke="none"/>
+                <path d="M-19-68-41-98M19-68 41-36" fill="none" stroke-width="10.5"/>
+              </g>
+              <g transform="translate(960 516)">
+                <circle cx="0" cy="-88" r="17" stroke="none"/>
+                <path d="M-16-66h32l7 66h-46Z" stroke="none"/>
+                <path d="M-18-62-38-30M18-62 38-90" fill="none" stroke-width="10"/>
+              </g>
+              <g transform="translate(1080 516)"><g class="bob">
+                <circle cx="0" cy="-84" r="16" stroke="none"/>
+                <path d="M-15-62h30l6 62h-42Z" fill="#0C4A66" stroke="none"/>
+                <path d="M-17-58-35-28M17-58 35-28" fill="none" stroke-width="9.5"/>
+              </g>
+            </g></g>
+          </g>
+        </g>
+      </svg>
+    </div>
+    */}
+  </div>
+</section>
+
+<!-- ═══════ TICKER ═══════ -->
+<div class="marq" aria-hidden="true">
+  <div class="marqin">
+    <span>A collective vision for a progressive city</span><span>Section 8 non-profit</span>
+    <span class="mr">कारण पहिलं जालना</span><span>Change begins with action</span><span>Citizen-powered</span>
+    <span>A collective vision for a progressive city</span><span>Section 8 non-profit</span>
+    <span class="mr">कारण पहिलं जालना</span><span>Change begins with action</span><span>Citizen-powered</span>
+  </div>
+</div>
+
+<!-- ═══════ 02 · PURPOSE ═══════ -->
+{/* Standalone purpose section removed after moving its copy into the hero.
+<section class="sec purpose" id="purpose">
+  <svg class="pmark" viewBox="-124 -124 248 248" aria-hidden="true"><use href="#jfmark"/></svg>
+  <div class="wrap pgrid">
+    <div class="rv">
+      <p class="tag inv"><i>02</i> Our purpose</p>
+      <blockquote class="pq">
+        <span class="qm">“</span>
+        To unite citizens, industry, and government in building a cleaner, healthier, and progressive Jalna — where <em>world-class infrastructure, innovative enterprises, quality education, vibrant sports, and sustainable living</em> come together to create a thriving city we are all proud to call home.
+        <cite>Jalna First Citizen Forum</cite>
+      </blockquote>
+    </div>
+    <div class="rv">
+      <svg viewBox="0 0 480 480" role="img" aria-label="Diagram: citizens, industry and government converging on five outcomes — infrastructure, enterprise, education, sport and sustainable living.">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#0DA1A7" stop-opacity=".30"/>
+            <stop offset="1" stop-color="#0DA1A7" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="240" cy="240" r="215" fill="url(#glow)"/>
+        <circle class="spin" cx="240" cy="240" r="196" fill="none" stroke="#71C8CC" stroke-width="1.6"
+                stroke-dasharray="3 13" opacity=".7"/>
+        <circle cx="240" cy="240" r="152" fill="none" stroke="#71C8CC" stroke-width="1.2" opacity=".35"/>
+
+        <!-- three constituencies -->
+        <g font-family="'Instrument Serif',monospace" font-size="10.5" letter-spacing="2.2" fill="#C2E7E9">
+          <text x="240" y="52" text-anchor="middle">CITIZENS</text>
+          <text x="432" y="330" text-anchor="end">INDUSTRY</text>
+          <text x="48" y="330">GOVERNMENT</text>
+        </g>
+        <g fill="none" stroke="#4FC6CB" stroke-width="1.6" stroke-dasharray="4 8" opacity=".75">
+          <path d="M240 74v88M406 316 314 268M74 316l92-48"/>
+        </g>
+        <g fill="#0DA1A7">
+          <circle cx="240" cy="72" r="7"/><circle cx="408" cy="318" r="7"/><circle cx="72" cy="318" r="7"/>
+        </g>
+
+        <!-- five outcomes, drawn as a ring of monoline marks -->
+        <g fill="none" stroke="#EFF9F9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- infrastructure -->
+          <g transform="translate(240,146)">
+            <rect x="-20" y="-14" width="13" height="28" rx="2"/>
+            <rect x="-4" y="-24" width="14" height="38" rx="2" fill="#0DA1A7" stroke="#EFF9F9"/>
+            <rect x="13" y="-6" width="11" height="20" rx="2"/>
+            <path d="M-26 14h50"/>
+          </g>
+          <!-- enterprise -->
+          <g transform="translate(329,211)">
+            <path d="M-19 15v-20l13 7v-7l13 7v-11h11v24Z" fill="#0DA1A7" stroke="#EFF9F9"/>
+            <path d="M-24 15h48"/><path d="M6-11v-9"/>
+          </g>
+          <!-- education -->
+          <g transform="translate(295,316)">
+            <path d="M-20 10c7-5 13-5 20 0v-19c-7-5-13-5-20 0Z"/>
+            <path d="M0 10c7-5 13-5 20 0v-19c-7-5-13-5-20 0Z" fill="#0DA1A7" stroke="#EFF9F9"/>
+            <path d="M0-9v19"/>
+          </g>
+          <!-- sport -->
+          <g transform="translate(185,316)">
+            <circle cx="0" cy="2" r="13" fill="#0DA1A7" stroke="#EFF9F9"/>
+            <path d="M0-24v9M-9-13 -3-5M9-13 3-5"/>
+          </g>
+          <!-- sustainable living -->
+          <g transform="translate(151,211)">
+            <path d="M0 16V0"/>
+            <path d="M0 2c-13 0-18-9-18-19 11 0 18 8 18 19Z" fill="#0DA1A7" stroke="#EFF9F9"/>
+            <path d="M0-2c12-1 17-10 16-19-11 0-17 9-16 19Z"/>
+            <path d="M-20 16h40"/>
+          </g>
+        </g>
+
+        <!-- centre -->
+        <circle cx="240" cy="240" r="52" fill="#052C3E" stroke="#0DA1A7" stroke-width="2"/>
+        <text x="240" y="236" text-anchor="middle" fill="#EFF9F9" style="font:400 25px 'Instrument Serif',serif">Jalna</text>
+        <text x="240" y="256" text-anchor="middle" fill="#0DA1A7" style="font:400 8px 'Instrument Serif',monospace;letter-spacing:.22em">ONE CITY</text>
+      </svg>
+    </div>
+  </div>
+</section>
+*/}
+
+<!-- ═══════ 02 · ABOUT ═══════ -->
+<section class="sec" id="about">
+  <div class="wrap ab">
+    <div class="ab-l rv">
+      <p class="tag"><i>02</i> About</p>
+      <h2 class="h2" style="margin-top:20px">A catalyst.<br>A <em>bridge</em>.</h2>
+      <span class="badge8">Section 8 non-profit</span>
+    </div>
+    <div class="ab-b rv">
+      <p class="first">Jalna First Citizen Forum (JFCF) is a Section 8 non-profit formed by like-minded citizens and entrepreneurs working together for Jalna's inclusive, long-term progress.</p>
+      <p>The Forum connects citizen priorities, professional expertise and public institutions to move practical ideas forward. Its work is organised across five focused verticals that strengthen everyday life while preparing Jalna for future growth.</p>
+      <div class="pills" role="tablist" aria-label="JFCF focus areas">
+        <button class="pill on" id="about-tab-city" type="button" role="tab" aria-selected="true" aria-controls="about-city"><i></i>City Infrastructure</button>
+        <button class="pill" id="about-tab-industry" type="button" role="tab" aria-selected="false" aria-controls="about-industry"><i></i>Industry Infrastructure</button>
+        <button class="pill" id="about-tab-education" type="button" role="tab" aria-selected="false" aria-controls="about-education"><i></i>Education</button>
+        <button class="pill" id="about-tab-healthcare" type="button" role="tab" aria-selected="false" aria-controls="about-healthcare"><i></i>Healthcare</button>
+        <button class="pill" id="about-tab-sports" type="button" role="tab" aria-selected="false" aria-controls="about-sports"><i></i>Sports</button>
+      </div>
+      <div class="about-panels">
+        <article class="about-panel" id="about-city" role="tabpanel" aria-labelledby="about-tab-city">
+          <h3>City Infrastructure</h3>
+          <p>Helping shape a cleaner, safer and better-connected Jalna with stronger public infrastructure and a better everyday quality of life.</p>
+          <ul><li>Better roads, drainage, street lighting and pedestrian infrastructure.</li><li>Cleaner neighbourhoods, scientific waste management and sustainable water use.</li><li>Citizen feedback and data translated into practical work with the administration.</li></ul>
+        </article>
+        <article class="about-panel" id="about-industry" role="tabpanel" aria-labelledby="about-tab-industry" hidden>
+          <h3>Industry Infrastructure</h3>
+          <p>Strengthening Jalna's industrial ecosystem so it can compete for investment, manufacturing, exports and employment.</p>
+          <ul><li>More reliable roads, power, water and essential services in industrial areas.</li><li>Better logistics through the MMLP, Samruddhi Mahamarg and regional connectivity.</li><li>New industries, greener manufacturing and industry-linked skills for local youth.</li></ul>
+        </article>
+        <article class="about-panel" id="about-education" role="tabpanel" aria-labelledby="about-tab-education" hidden>
+          <h3>Education</h3>
+          <p>Giving Jalna's students the learning, skills and confidence they need to participate in the opportunities of the future.</p>
+          <ul><li>Stronger learning environments, resources and technology-enabled teaching.</li><li>Career guidance and exposure to STEM, innovation and entrepreneurship.</li><li>Vocational learning, internships and scholarships linked to emerging careers.</li></ul>
+        </article>
+        <article class="about-panel" id="about-healthcare" role="tabpanel" aria-labelledby="about-tab-healthcare" hidden>
+          <h3>Healthcare</h3>
+          <p>Supporting accessible, affordable and quality healthcare through stronger facilities, prevention and coordinated community action.</p>
+          <ul><li>Stronger public-health facilities and access for underserved communities.</li><li>Health screenings and awareness around nutrition, hygiene and early detection.</li><li>Better emergency response, ambulance, blood-bank and trauma-care networks.</li></ul>
+        </article>
+        <article class="about-panel" id="about-sports" role="tabpanel" aria-labelledby="about-tab-sports" hidden>
+          <h3>Sports</h3>
+          <p>Building a stronger sporting culture by nurturing talent, widening access to facilities and creating opportunities to compete.</p>
+          <ul><li>Better playgrounds, sporting facilities, coaching and equipment.</li><li>Local leagues, talent hunts, scholarships and sponsorship pathways.</li><li>Inclusive participation supported by schools, coaches, industry and government.</li></ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Removed the former standalone vertical cards section.
+<!-- ═══════ 04 · VERTICALS ═══════ -->
+<section class="sec band" id="verticals">
+  <div class="wrap">
+    <div class="rv vhead">
+      <div>
+        <p class="tag"><i>04</i> Our verticals</p>
+        <h2 class="h2" style="margin-top:20px">Where the Forum<br><em>works</em>.</h2>
+      </div>
+      <p class="lede" style="max-width:34ch">The Forum acts as a catalyst and bridge between citizens and the government across these verticals — including, but not limited to, the five below.</p>
+    </div>
+
+    <div class="vg"><article class="vc rv"><span class="no">01</span><figure><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44.4" fill="#0DA1A7" fill-opacity=".055"/><circle cx="48" cy="48" r="44.4" fill="none" stroke="#093C54" stroke-opacity=".16" stroke-width="1.1"/><g fill="none" stroke="#093C54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="45" width="14" height="27" rx="2.5"/><g stroke-width="1.4" stroke-opacity=".5"><path d="M30 51h6M30 57h6M30 63h6"/></g><rect x="43" y="31" width="15" height="41" rx="2.5" fill="#0DA1A7" stroke="#093C54"/><g stroke="#fff" stroke-width="1.6" stroke-opacity=".85"><path d="M47.5 38h6M47.5 46h6M47.5 54h6"/></g><rect x="61" y="40" width="13" height="32" rx="2.5"/><g stroke-width="1.4" stroke-opacity=".5"><path d="M65 46h5M65 52h5M65 58h5"/></g><path d="M20 72h56"/><g stroke-width="1.4" stroke-opacity=".38"><path d="M20 78h9M35 78h9M50 78h9M65 78h9"/></g><circle cx="69" cy="26" r="3" fill="#0DA1A7" stroke="none"/></g></svg></figure><h3 class="h3">Urban &amp; Industrial Infrastructure</h3><p>A long-term vision plan for Jalna's holistic growth — with civic amenities, public transport and mobility improved through participatory planning.</p></article><article class="vc rv"><span class="no">02</span><figure><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44.4" fill="#0DA1A7" fill-opacity=".055"/><circle cx="48" cy="48" r="44.4" fill="none" stroke="#093C54" stroke-opacity=".16" stroke-width="1.1"/><g fill="none" stroke="#093C54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M48 22c0 0 17 20 17 30a17 17 0 0 1-34 0c0-10 17-30 17-30Z"/><path d="M41 53h14M48 46v14" stroke="#0DA1A7" stroke-width="3.2"/><path d="M22 76h52" stroke-opacity=".55"/><path d="M28 68c-3-3-3-6 0-9 3 3 3 6 0 9Z" stroke-width="1.6" stroke-opacity=".55"/><circle cx="70" cy="30" r="3" fill="#0DA1A7" stroke="none"/></g></svg></figure><h3 class="h3">Health &amp; Sanitation</h3><p>Sustainable urban development focused on environment, health and sanitation, and workable solutions for traffic, waste and water supply.</p></article><article class="vc rv"><span class="no">03</span><figure><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44.4" fill="#0DA1A7" fill-opacity=".055"/><circle cx="48" cy="48" r="44.4" fill="none" stroke="#093C54" stroke-opacity=".16" stroke-width="1.1"/><g fill="none" stroke="#093C54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 62c8-6 16-6 24 0V38c-8-6-16-6-24 0Z"/><path d="M49 62c8-6 16-6 24 0V38c-8-6-16-6-24 0Z" fill="#0DA1A7" stroke="#093C54"/><path d="M48 38v24"/><g stroke-width="1.4" stroke-opacity=".45"><path d="M29 46h12M29 52h12"/></g><g stroke="#fff" stroke-width="1.6" stroke-opacity=".85"><path d="M55 46h12M55 52h12"/></g><path d="M48 18 66 25 48 32 30 25Z" stroke-width="1.9"/><path d="M66 25v7"/><circle cx="66" cy="34" r="2.6" fill="#0DA1A7" stroke="none"/></g></svg></figure><h3 class="h3">Education &amp; Skill Development</h3><p>Positioning Jalna as a hub for industry, education and innovation — to attract investment and open real opportunities for its youth.</p></article><article class="vc rv"><span class="no">04</span><figure><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44.4" fill="#0DA1A7" fill-opacity=".055"/><circle cx="48" cy="48" r="44.4" fill="none" stroke="#093C54" stroke-opacity=".16" stroke-width="1.1"/><g fill="none" stroke="#093C54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M39 20 44 45M57 20 52 45" stroke-width="2.4"/><path d="M34 19h11M51 19h11" stroke-width="2.4"/><path d="M27 46c-4 9-2 18 5 24" stroke-width="1.6" stroke-opacity=".45"/><path d="M69 46c4 9 2 18-5 24" stroke-width="1.6" stroke-opacity=".45"/><g stroke-width="1.5" stroke-opacity=".45"><path d="M26 52c-4-1-6-4-6-7 4 0 7 2 8 5M27 61c-4 0-7-3-8-6 4-1 7 1 9 4M31 69c-4 1-8-1-9-4 3-2 7-1 9 1"/><path d="M70 52c4-1 6-4 6-7-4 0-7 2-8 5M69 61c4 0 7-3 8-6-4-1-7 1-9 4M65 69c4 1 8-1 9-4-3-2-7-1-9 1"/></g><circle cx="48" cy="59" r="15.5" fill="#0DA1A7" stroke="#093C54" stroke-width="2.1"/><path d="M48 51.5 50.6 57l6 .8-4.3 4.2 1 6-5.3-2.8-5.3 2.8 1-6-4.3-4.2 6-.8Z" fill="#fff" stroke="#fff" stroke-width="1.2"/><circle cx="24" cy="27" r="3" fill="#0DA1A7" stroke="none"/></g></svg></figure><h3 class="h3">Sports &amp; Youth Empowerment</h3><p>Supporting and recognising local sportspersons, social workers and the initiatives contributing to Jalna's progress.</p></article><article class="vc rv"><span class="no">05</span><figure><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44.4" fill="#0DA1A7" fill-opacity=".055"/><circle cx="48" cy="48" r="44.4" fill="none" stroke="#093C54" stroke-opacity=".16" stroke-width="1.1"/><g fill="none" stroke="#093C54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="42" r="15"/><circle cx="58" cy="42" r="15"/><circle cx="48" cy="60" r="15"/><circle cx="48" cy="48" r="6" fill="#0DA1A7" stroke="none"/><g fill="#093C54" stroke="none"><circle cx="26" cy="30" r="2.6"/><circle cx="70" cy="30" r="2.6"/><circle cx="48" cy="80" r="2.6"/></g></g></svg></figure><h3 class="h3">Civic Engagement &amp; Cleanliness</h3><p>A platform for citizens, professionals and youth to shape decision-making, and awareness of civic responsibility and good governance.</p></article><article class="vc vc-cta rv"><h3 class="h3">Including, but not limited to.</h3><p>These are the verticals the Forum was formed around — not the limit of what it will take on. Bring us a problem worth solving in Jalna.</p><a class="btn b-white" href="#join">Talk to the forum<svg width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true"><path d="M1 6h12M9 1.5 13.5 6 9 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></article></div>
+  </div>
+</section>
+*/}
+
+<!-- ═══════ 03 · OUR VERTICALS ═══════ -->
+<section class="sec" id="verticals">
+  <div class="wrap obj">
+    <div class="obj-l rv">
+      <p class="tag"><i>03</i> Our verticals</p>
+      <h2 class="h2" style="margin:20px 0 22px">What we've<br>set out to <em>do</em>.</h2>
+      <p class="lede">The focus areas and specific commitments the Forum was constituted to pursue.</p>
+    </div>
+
+    <div class="acc rv" id="acc">
+      <div class="ai on">
+        <button class="ah" aria-expanded="true"><span class="n">01</span>
+          <h3 class="h3">City Infrastructure</h3><span class="pm"></span></button>
+        <div class="ap"><ul>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Advocate for safer roads, drainage, sewerage, street lighting and pedestrian infrastructure.</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Promote cleaner neighbourhoods, scientific waste management, water conservation and greener public spaces.</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Use citizen feedback and data to work with the administration on practical, planned solutions.</li>
+        </ul></div>
+      </div>
+
+      <div class="ai">
+        <button class="ah" aria-expanded="false"><span class="n">02</span>
+          <h3 class="h3">Industry Infrastructure</h3><span class="pm"></span></button>
+        <div class="ap"><ul>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Strengthen roads, power, water, drainage and other essential services in industrial areas.</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Build on the MMLP, Samruddhi Mahamarg and regional connectivity to improve logistics and market access.</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Encourage new investment, greener manufacturing and industry-linked skills for local employment.</li>
+        </ul></div>
+      </div>
+
+      <div class="ai">
+        <button class="ah" aria-expanded="false"><span class="n">03</span>
+          <h3 class="h3">Education</h3><span class="pm"></span></button>
+        <div class="ap"><ul>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Support stronger learning environments, educational resources and technology-enabled teaching.</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Expand career guidance, mentorship and exposure to STEM, innovation and entrepreneurship.</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Connect vocational learning, internships and scholarships with emerging opportunities for Jalna's youth.</li>
+        </ul></div>
+      </div>
+
+      <div class="ai">
+        <button class="ah" aria-expanded="false"><span class="n">04</span>
+          <h3 class="h3">Healthcare</h3><span class="pm"></span></button>
+        <div class="ap"><ul>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Support stronger public-health facilities and better access for underserved communities.</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Promote screenings and preventive awareness around nutrition, hygiene, maternal health and lifestyle-related disease.</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Improve coordination for emergency response, ambulances, blood banks, trauma care and public-health preparedness.</li>
+        </ul></div>
+      </div>
+
+      <div class="ai">
+        <button class="ah" aria-expanded="false"><span class="n">05</span>
+          <h3 class="h3">Sports</h3><span class="pm"></span></button>
+        <div class="ap"><ul>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Improve access to playgrounds, sporting facilities, coaching, equipment and fitness support.</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Create pathways through leagues, talent hunts, scholarships, sponsorships and competitive events.</li>
+          <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5" fill="#0DA1A7"/></svg>Encourage inclusive participation and partnerships among athletes, schools, coaches, industry and government.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 04 · APP ═══════ -->
+<section class="sec band" id="app">
+  <div class="wrap app-grid">
+    <div class="rv">
+      <p class="tag"><i>04</i> My Jalna App</p>
+      <h2 class="h2" style="margin:20px 0 22px">Your Jalna.<br><em>Your Voice.</em></h2>
+      <p class="lede">My Jalna makes it easier for every citizen to report civic problems and help improve the city.</p>
+      <p class="lede" style="margin-top:14px">Report issues like cleanliness, potholes, streetlights and incomplete roads directly through the app. Add a photo and location, and your complaint will be recorded and tracked.</p>
+      <p class="lede" style="margin-top:14px">Your concern deserves to reach the right authorities. My Jalna helps take it there.</p>
+      <p class="lede" style="margin-top:14px">Scan the QR code or click the download card below to get the My Jalna App on your device.</p>
+
+      <div class="qr-row">
+        <a class="qr" href="https://apps.apple.com/in/app/my-jalna/id6757333459" target="_blank" rel="noopener noreferrer" aria-label="Click to download the My Jalna app from the App Store">
+          <span class="store">App Store</span>
+          <div class="qr-slot" id="qr-appstore">
+            <img src="/iosapp.png" alt="Scan to download the My Jalna app from the App Store" width="2205" height="2205" loading="lazy" decoding="async">
+          </div>
+          <span class="qr-sub">iPhone &amp; iPad</span>
+          <span class="qr-download">Click to download ↗</span>
+        </a>
+        <a class="qr" href="https://play.google.com/store/apps/details?id=com.nyx123.jalnafirst&amp;pcampaignid=web_share" target="_blank" rel="noopener noreferrer" aria-label="Click to download the My Jalna app from Google Play">
+          <span class="store">Google Play</span>
+          <div class="qr-slot" id="qr-playstore">
+            <img src="/androidapp.png" alt="Scan to download the My Jalna app from Google Play" width="2166" height="2166" loading="lazy" decoding="async">
+          </div>
+          <span class="qr-sub">Android</span>
+          <span class="qr-download">Click to download ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <figure class="rv app-art-new">
+      <img src="/my-jalna-reporting.svg" alt="Animated My Jalna app reporting journey: photograph a civic issue, add its location, submit it to the authorities and track it through resolution.">
+    </figure>
+
+    <figure class="rv app-art-old" style="margin:0" aria-hidden="true">
+      <svg viewBox="0 0 400 470" role="img" aria-label="Illustration of the My Jalna app on a phone, showing the city skyline and a feed of civic updates.">
+        <ellipse cx="200" cy="440" rx="130" ry="17" fill="#0DA1A7" opacity=".14"/>
+        <g class="bob"><rect x="14" y="98" width="94" height="38" rx="19" fill="#fff" stroke="#093C54" stroke-width="7"/>
+          <circle cx="38" cy="117" r="7" fill="#0DA1A7"/>
+          <path d="M56 111h36M56 123h22" stroke="#093C54" stroke-width="6" stroke-linecap="round" opacity=".45"/></g>
+        <g class="bob2"><rect x="292" y="176" width="94" height="38" rx="19" fill="#fff" stroke="#093C54" stroke-width="7"/>
+          <circle cx="316" cy="195" r="7" fill="#48B8BD"/>
+          <path d="M334 189h36M334 201h20" stroke="#093C54" stroke-width="6" stroke-linecap="round" opacity=".45"/></g>
+        <g class="bob3"><rect x="298" y="332" width="86" height="38" rx="19" fill="#fff" stroke="#093C54" stroke-width="7"/>
+          <circle cx="322" cy="351" r="7" fill="#093C54"/>
+          <path d="M340 345h30M340 357h16" stroke="#093C54" stroke-width="6" stroke-linecap="round" opacity=".45"/></g>
+
+        <rect x="118" y="24" width="164" height="392" rx="34" fill="#fff" stroke="#093C54" stroke-width="9"/>
+        <rect x="176" y="40" width="48" height="8" rx="4" fill="#093C54" opacity=".35"/>
+        <path d="M129 84a18 18 0 0 1 18-18h106a18 18 0 0 1 18 18v34H129Z" fill="#0DA1A7"/>
+        <text x="146" y="104" fill="#fff" style="font:400 18px 'Instrument Serif',serif">My Jalna</text>
+        <circle cx="256" cy="97" r="9" fill="#fff" opacity=".9"/>
+        <rect x="139" y="130" width="122" height="76" rx="12" fill="#D6EFF0" stroke="#093C54" stroke-width="6"/>
+        <g fill="none" stroke="#093C54" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="150" y="164" width="24" height="34" rx="6" fill="#0DA1A7" stroke="#093C54"/>
+          <path d="M184 198v-30l14-16 14 16v30"/>
+          <rect x="222" y="158" width="26" height="40" rx="6" fill="#48B8BD"/>
+          <path d="M143 198h114"/>
+        </g>
+        <g>
+          <rect x="139" y="218" width="122" height="36" rx="10" fill="#F5FBFB" stroke="#093C54" stroke-width="5"/>
+          <circle cx="156" cy="236" r="7" fill="#0DA1A7"/>
+          <path d="M172 230h70M172 242h44" stroke="#093C54" stroke-width="5.5" stroke-linecap="round" opacity=".4"/>
+        </g>
+        <g>
+          <rect x="139" y="262" width="122" height="36" rx="10" fill="#F5FBFB" stroke="#093C54" stroke-width="5"/>
+          <circle cx="156" cy="280" r="7" fill="#48B8BD"/>
+          <path d="M172 274h70M172 286h52" stroke="#093C54" stroke-width="5.5" stroke-linecap="round" opacity=".4"/>
+        </g>
+        <g>
+          <rect x="139" y="306" width="122" height="36" rx="10" fill="#F5FBFB" stroke="#093C54" stroke-width="5"/>
+          <circle cx="156" cy="324" r="7" fill="#99D7DA"/>
+          <path d="M172 318h70M172 330h36" stroke="#093C54" stroke-width="5.5" stroke-linecap="round" opacity=".4"/>
+        </g>
+        <rect x="139" y="354" width="122" height="34" rx="17" fill="#093C54"/>
+        <path d="M186 371h28M200 364v14" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+        <g fill="#093C54"><circle cx="155" cy="402" r="5"/><circle cx="185" cy="402" r="5" opacity=".35"/>
+          <circle cx="215" cy="402" r="5" opacity=".35"/><circle cx="245" cy="402" r="5" opacity=".35"/></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══════ 05 · JOIN ═══════ -->
+<section class="sec" id="join">
+  <div class="wrap">
+    <div class="rv" style="max-width:26ch">
+      <p class="tag"><i>05</i> Get involved</p>
+      <h2 class="h2 two-line-title" style="margin-top:20px">
+        <span>Jalna needs more than ideas.</span>
+        <span>It needs <em>participation</em>.</span>
+      </h2>
+    </div>
+
+    <div class="jg">
+      <article class="jc rv">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#093C54" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="20" cy="16" r="8" fill="#0DA1A7" stroke="#093C54"/>
+          <path d="M6 48c0-9 6-16 14-16s14 7 14 16"/>
+          <circle cx="40" cy="20" r="6" fill="#99D7DA" stroke="#093C54"/>
+          <path d="M34 48c0-8 4-12 10-12s10 4 10 12"/>
+        </svg>
+        <span class="lab">For citizens</span>
+        <h3 class="h3">Show up for your own street.</h3>
+        <p>Stay informed, raise constructive ideas, volunteer for drives, and hold the civic conversation to a higher standard.</p>
+      </article>
+
+      <article class="jc rv">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#093C54" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 50V22l12 8v-8l12 8V16h14v34Z" fill="#0DA1A7" stroke="#093C54"/>
+          <path d="M36 30h6M36 40h6" stroke="#fff"/>
+          <circle cx="16" cy="8" r="5" fill="#48B8BD" stroke="#093C54"/>
+        </svg>
+        <span class="lab">For businesses &amp; institutions</span>
+        <h3 class="h3">Put capability behind local work.</h3>
+        <p>Contribute expertise, resources and partnerships to initiatives with measurable impact in Jalna.</p>
+      </article>
+
+      <article class="jc rv">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#093C54" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10 50V26l18-12 18 12v24Z" fill="#fff" stroke="#093C54"/>
+          <path d="M22 50V36h12v14" fill="#0DA1A7" stroke="#093C54"/>
+          <path d="M28 14V4" stroke-width="4"/>
+          <circle cx="28" cy="4" r="4" fill="#0DA1A7" stroke="none"/>
+        </svg>
+        <span class="lab">For authorities &amp; experts</span>
+        <h3 class="h3">Build solutions with local input.</h3>
+        <p>Work alongside citizens, share reliable guidance, and shape decisions around what the ground actually needs.</p>
+      </article>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ FINAL ═══════ -->
+<section class="sec fin">
+  <svg class="blob" style="top:-140px;right:-110px;width:440px" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#fff"/></svg>
+  <svg class="blob" style="bottom:-160px;left:-90px;width:360px" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#093C54"/></svg>
+  <div class="wrap" style="position:relative">
+    <h2 class="h2 rv">The future of Jalna belongs to <em>all of us</em>.</h2>
+    <p class="rv">Every informed citizen, every responsible action, every collaboration that holds — each one moves the city a step forward.</p>
+    <p class="bcz rv">Because Jalna comes first.</p>
+  </div>
+</section>
+</main>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#home" style="margin:0" aria-label="Jalna First home">
+          <img class="logo-img" src="/JFlogo.png" alt="Jalna First — A Collective Vision for a Progressive City">
+        </a>
+        <p class="ftag">A collective vision for a progressive city.</p>
+        <p class="fdesc">Change begins with action. A Section 8 non-profit formed by like-minded citizens and entrepreneurs of Jalna.</p>
+        <p class="fdesc marathi" style="color:rgba(255,255,255,.82);font-size:17px">कारण पहिलं जालना!</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About JFCF</a></li>
+          <li><a href="#verticals">Our Verticals</a></li>
+          <li><a href="#app">My Jalna App</a></li>
+          <li><a href="#join">Get Involved</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reach us</h4>
+        <ul>
+          <li><a href="mailto:office@jalnafirst.in">office@jalnafirst.in</a></li>
+          <li><a href="tel:+918983824434">+91 89838 24434</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="flegal">
+      <span>Jalna First Citizen Forum · Section 8 non-profit · Jalna, Maharashtra</span>
+    </div>
+  </div>
+</footer>
+
+<button class="top" id="top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15V3M3.5 8.5 9 3l5.5 5.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+(function(){
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* rail */
+  var rail=document.getElementById("rail"), ind=document.getElementById("ind"),
+      links=Array.prototype.slice.call(rail.querySelectorAll("a")),
+      secs=links.map(function(a){ return document.querySelector(a.getAttribute("href")); });
+  function move(a){ if(!a) return; ind.style.width=a.offsetWidth+"px"; ind.style.transform="translateX("+a.offsetLeft+"px)"; }
+  function setActive(a){
+    links.forEach(function(l){ l.classList.toggle("on", l===a); });
+    move(a);
+    var l=a.offsetLeft, r=l+a.offsetWidth;
+    if(l<rail.scrollLeft+12 || r>rail.scrollLeft+rail.clientWidth-12)
+      rail.scrollTo({left:l-24, behavior:reduce?"auto":"smooth"});
+  }
+  window.addEventListener("load", function(){ move(links[0]); });
+  window.addEventListener("resize", function(){ move(rail.querySelector("a.on")||links[0]); });
+  links.forEach(function(a){ a.addEventListener("click", function(){ setActive(a); }); });
+  if("IntersectionObserver" in window){
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting){ var i=secs.indexOf(en.target); if(i>-1) setActive(links[i]); } });
+    },{rootMargin:"-45% 0px -50% 0px",threshold:0});
+    secs.forEach(function(s){ if(s) spy.observe(s); });
+  }
+
+  /* About JFCF focus-area tabs */
+  var aboutTabs=Array.prototype.slice.call(document.querySelectorAll('.pills [role="tab"]')),
+      aboutPanels=Array.prototype.slice.call(document.querySelectorAll('.about-panel'));
+  function selectAbout(tab){
+    var panelId=tab.getAttribute('aria-controls');
+    aboutTabs.forEach(function(t){
+      var active=t===tab;
+      t.classList.toggle('on',active);
+      t.setAttribute('aria-selected',active);
+      t.tabIndex=active?0:-1;
+    });
+    aboutPanels.forEach(function(panel){ panel.hidden=panel.id!==panelId; });
+  }
+  aboutTabs.forEach(function(tab,index){
+    tab.addEventListener('click',function(){ selectAbout(tab); });
+    tab.addEventListener('keydown',function(event){
+      var next=index;
+      if(event.key==='ArrowRight') next=(index+1)%aboutTabs.length;
+      else if(event.key==='ArrowLeft') next=(index-1+aboutTabs.length)%aboutTabs.length;
+      else if(event.key==='Home') next=0;
+      else if(event.key==='End') next=aboutTabs.length-1;
+      else return;
+      event.preventDefault();
+      selectAbout(aboutTabs[next]);
+      aboutTabs[next].focus();
+    });
+  });
+  if(aboutTabs.length) selectAbout(aboutTabs[0]);
+
+  /* accordion */
+  var items=document.querySelectorAll(".ai");
+  function setPanel(it, open){
+    var p=it.querySelector(".ap"), b=it.querySelector(".ah");
+    it.classList.toggle("on", open);
+    b.setAttribute("aria-expanded", open);
+    p.style.maxHeight = open ? p.scrollHeight + "px" : "0px";
+  }
+  items.forEach(function(it){
+    it.querySelector(".ah").addEventListener("click", function(){
+      var open = !it.classList.contains("on");
+      items.forEach(function(o){ setPanel(o, false); });
+      if(open) setPanel(it, true);
+    });
+  });
+  setPanel(items[0], true);
+  window.addEventListener("resize", function(){
+    items.forEach(function(it){ if(it.classList.contains("on")) setPanel(it, true); });
+  });
+
+
+  /* hero parallax — scroll + pointer */
+  var layers = Array.prototype.slice.call(document.querySelectorAll(".plx")), mx = 0, my = 0;
+  function parallax(){
+    if(reduce || !layers.length) return;
+    var y = window.scrollY;
+    layers.forEach(function(el){
+      var d = parseFloat(el.dataset.d) || 0;
+      el.style.transform = "translate3d(" + (mx*d*42) + "px," + (y*d*-0.35 + my*d*22) + "px,0)";
+    });
+  }
+  if(!reduce && window.matchMedia("(pointer:fine)").matches){
+    window.addEventListener("mousemove", function(e){
+      mx = (e.clientX/window.innerWidth - .5) * 2;
+      my = (e.clientY/window.innerHeight - .5) * 2;
+      requestAnimationFrame(parallax);
+    }, {passive:true});
+  }
+
+  /* progress + top */
+  var prog=document.getElementById("prog"), topBtn=document.getElementById("top"), tick=false;
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?(window.scrollY/h)*100:0)+"%";
+    topBtn.classList.toggle("show", window.scrollY>760);
+    if(window.scrollY<80) setActive(links[0]);
+    parallax();
+    tick=false;
+  }
+  window.addEventListener("scroll", function(){ if(!tick){ tick=true; requestAnimationFrame(onScroll); } }, {passive:true});
+  topBtn.addEventListener("click", function(){ window.scrollTo({top:0,behavior:reduce?"auto":"smooth"}); setActive(links[0]); });
+
+  /* reveal */
+  var rvs=document.querySelectorAll(".rv");
+  if(!("IntersectionObserver" in window) || reduce){ rvs.forEach(function(e){ e.classList.add("in"); }); }
+  else {
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en,i){
+        if(en.isIntersecting){ en.target.style.transitionDelay=(i*80)+"ms"; en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    },{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+    rvs.forEach(function(e){ io.observe(e); });
+  }
+  onScroll();
+})();
+</script>
+</body>
+</html>
