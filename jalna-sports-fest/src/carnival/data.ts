@@ -66,7 +66,3 @@ export function createDraw(entries:{id:string,name:string}[],random=()=>crypto.g
  const draw={entries:e,rounds};propagate(draw);return draw;
 }
 export function propagate(draw:any){for(let r=1;r<draw.rounds.length;r++)draw.rounds[r].forEach((m:any,i:number)=>{const a=draw.rounds[r-1][i*2].winner,b=draw.rounds[r-1][i*2+1].winner;if(m.a!==a||m.b!==b){m.a=a;m.b=b;m.winner=null;m.score='';}});return draw}
-
-/** What happens on each of the three days, used when the live dates are not yet loaded and as copy for live days. */
-export const DAY_COPY:string[][]=[['Open & compete','Opening rounds and concurrent competition.'],['Build the momentum','Brackets progress through the quarterfinals.'],['Showcase & celebrate','Late-stage matches, finals and recognition.']];
-export const FALLBACK_DAYS:string[][]=[['08','FRIDAY',...DAY_COPY[0],'JANUARY'],['09','SATURDAY',...DAY_COPY[1],'JANUARY'],['10','SUNDAY',...DAY_COPY[2],'JANUARY']];
