@@ -30,4 +30,4 @@ for (const site of sites) {
   await cp(join(root, site.name, 'dist'), destination, { recursive: true });
 }
 
-console.log('Combined site ready: / and /events for Upcoming and Past Events, /jalna-first for Jalna First, /industrial-summit for the Industrial Summit and /sports-fest for the Sports Carnival.');
+console.log('Combined site ready: / for Jalna First, /events for Upcoming and Past Events, /industrial-summit for the Industrial Summit and /sports-fest for the Sports Carnival.');

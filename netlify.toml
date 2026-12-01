@@ -4,7 +4,7 @@
 
 [[redirects]]
   from = "/my-jalna"
-  to = "/jalna-first/"
+  to = "/"
   status = 301
   force = true
 
