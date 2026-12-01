@@ -101,18 +101,18 @@ h1 em{color:var(--teal);font-style:italic}
         <h2 id="upcoming-heading">Upcoming events</h2>
         <p>Your next chance to take part.</p>
       </div>
-      <a class="event-card" href="/sports-fest/" aria-label="View Jalna Sports Carnival 2027">
+      <a class="event-card" href="/sports-fest/" aria-label="View sports event" id="sf-card">
         <div class="event-visual photo">
           <img src="/sports-fest/court.jpg" alt="Basketball court and hoop at the Jalna Sports Carnival" width="800" height="533">
         </div>
         <div class="event-copy">
-          <p class="event-label">Upcoming · Sports &amp; community</p>
-          <h3 class="event-title">Jalna Sports Carnival 2027</h3>
-          <p class="event-desc">One city. Eight sports. A stage for every champion. Cricket, football, basketball, lawn tennis, kho-kho, chess, archery and table tennis, with Under-14, Under-17 and open categories.</p>
+          <p class="event-label" id="sf-label">Sports &amp; community</p>
+          <h3 class="event-title" id="sf-title">Sports event</h3>
+          <p class="event-desc" id="sf-overview" role="status">Loading event information…</p>
           <div class="meta" aria-label="Sports event details">
-            <div><span>Date</span><b id="sf-date">8–10 January 2027</b></div>
-            <div><span>Registration</span><b id="sf-reg">26 Nov – 25 Dec 2026</b></div>
-            <div><span>Venue</span><b id="sf-venue">Krida Sankul, Jalna</b></div>
+            <div><span>Date</span><b id="sf-date">Loading…</b></div>
+            <div><span>Registration</span><b id="sf-reg">Loading…</b></div>
+            <div><span>Venue</span><b id="sf-venue">Loading…</b></div>
           </div>
           <span class="view">View event <i aria-hidden="true">→</i></span>
         </div>
@@ -156,13 +156,19 @@ h1 em{color:var(--teal);font-style:italic}
   fetch(api,{credentials:'omit'}).then(function(response){
     return response.ok?response.json():null;
   }).then(function(data){
-    if(!data||!data.event)return;
+    if(!data||!data.event)throw new Error('Event information unavailable');
     var event=data.event;
     var range=function(start,end,options){
       var formatter=new Intl.DateTimeFormat('en-IN',Object.assign({timeZone:'Asia/Kolkata'},options));
       return formatter.formatRange?formatter.formatRange(start,end):formatter.format(start)+' – '+formatter.format(end);
     };
     var set=function(id,value){var element=document.getElementById(id);if(element&&value)element.textContent=value};
+    set('sf-title',event.publicName||event.title||'Sports event');
+    set('sf-overview',event.overview||'Event details have not been published yet.');
+    var card=document.getElementById('sf-card');if(card)card.setAttribute('aria-label','View '+(event.publicName||event.title||'sports event'));
+    var status=['event_over','archived'].includes(event.stage)?'Past event':['registration_not_started','registration_open','registration_closed'].includes(event.stage)?'Upcoming':event.stage==='event_running'?'Happening now':'';
+    set('sf-label',[status,'Sports & community'].filter(Boolean).join(' · '));
+    set('sf-date','To be announced');set('sf-reg','To be announced');set('sf-venue','To be announced');
     if(event.dates&&event.dates.start){
       var start=new Date(event.dates.start+'T12:00:00+05:30');
       var end=new Date((event.dates.end||event.dates.start)+'T12:00:00+05:30');
@@ -173,7 +179,10 @@ h1 em{color:var(--teal);font-style:italic}
       if(!isNaN(opens.getTime())&&!isNaN(closes.getTime()))set('sf-reg',range(opens,closes,{day:'numeric',month:'short',year:'numeric'}));
     }
     if(event.venue&&event.venue.name)set('sf-venue',[event.venue.name,event.venue.city].filter(Boolean).join(', '));
-  }).catch(function(){/* Keep the supplied event details if the public API is unavailable. */});
+  }).catch(function(){
+    var overview=document.getElementById('sf-overview');if(overview)overview.textContent='Event information is temporarily unavailable. Please try again.';
+    ['sf-date','sf-reg','sf-venue'].forEach(function(id){var element=document.getElementById(id);if(element)element.textContent='Unavailable'});
+  });
 })();
 </script>
 </body>

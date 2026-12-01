@@ -39,7 +39,6 @@ export function LanguageGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = translate(language, 'Jalna Sports Carnival · Season 1');
   }, [language]);
 
   return (
