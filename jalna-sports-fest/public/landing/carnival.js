@@ -249,6 +249,6 @@ function carnival(data, icons, fresh = false) {
       'LOCATION:'+text(venue+', '+event.venue.state),'URL:https://jalnafirst.in/sports-fest/','END:VEVENT','END:VCALENDAR',''].join('\r\n')
   }
   return {event,sports,all,date,range,venue,maps,stageLabel,active,archived,playing,open,free,filters,eligible,
-    cards,detail,calendar,drawHTML,slug,esc,url,clean,label,status,category,rules,unspecifiedAge,entryInstructions}
+    cards,detail,image,calendar,drawHTML,slug,esc,url,clean,label,status,category,rules,unspecifiedAge,entryInstructions}
 }
 if(typeof module!=='undefined') module.exports=carnival

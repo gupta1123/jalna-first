@@ -64,12 +64,16 @@
 <div class="filters" aria-label="Filter sports" role="group"><button data-filter="all" aria-pressed="true" aria-label="All sports"><span>All sports</span><span class="briefFilter" aria-hidden="true">All</span></button><button data-filter="open" aria-pressed="false" aria-label="Open now"><span>Open now</span><span class="briefFilter" aria-hidden="true">Open</span></button><button data-filter="team" aria-pressed="false" aria-label="Team"><span>Team</span><span class="briefFilter" aria-hidden="true">Team</span></button><button data-filter="solo" aria-pressed="false" aria-label="Individual"><span>Individual</span><span class="briefFilter" aria-hidden="true">Solo</span></button><button data-filter="pair" aria-pressed="false" aria-label="Doubles"><span>Doubles</span><span class="briefFilter" aria-hidden="true">Doubles</span></button><button data-filter="free" aria-pressed="false" aria-label="Free entry"><span>Free entry</span><span class="briefFilter" aria-hidden="true">Free</span></button></div></div>
 <div class="findRow"><p id="matchCount" aria-live="polite">8 sports · 37 categories</p>
 <button type="button" id="checkToggle" aria-expanded="false" aria-controls="checker">Check eligibility <svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,152.49l-72,72a12,12,0,0,1-17,0l-72-72a12,12,0,0,1,17-17L116,187V40a12,12,0,0,1,24,0V187l51.51-51.52a12,12,0,0,1,17,17Z"/></svg></button></div>
-<div id="checker" hidden>
+<section id="checker" aria-labelledby="checkTitle" hidden>
+<h3 id="checkTitle">Find your category</h3>
 <form id="ageForm">
-<label>Date of birth<input type="date" required min="1900-01-01" max="2026-12-18"></label>
-<label>Gender<select required><option value="">Select</option><option value="female">Female</option><option value="male">Male</option></select></label>
-<button class="btn" type="submit">Find categories <svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
-</form><p id="ageNote"></p><div id="choices" aria-live="polite"></div></div>
+<label>Date of birth<input type="date" aria-describedby="ageNote" required min="1900-01-01" max="2026-12-18"></label>
+<fieldset><legend>Gender</legend><div class="genderOptions">
+<label><input type="radio" name="gender" value="female" required><span>Female</span></label>
+<label><input type="radio" name="gender" value="male" required><span>Male</span></label>
+</div></fieldset>
+<button class="btn" type="submit">Show matches <svg aria-hidden="true" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></svg></button>
+</form><p id="ageNote"></p><div id="choices" aria-live="polite"></div></section>
 <div class="games"><a class="game" href="?sport=cricket&amp;category=open-men" data-code="cricket">
       <span class="print"><img src="/sports-fest/landing/sport-0.webp" loading="lazy" width="540" height="540" alt=""><span>01</span></span>
       <span class="cardText"><b>Cricket</b><small>Team · 1 category</small>

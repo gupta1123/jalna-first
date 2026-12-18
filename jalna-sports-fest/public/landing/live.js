@@ -53,15 +53,25 @@
       (filter==='all'?' · '+v.all.filter(v.free).length+' free':''))
   }
   function choices(){
-    const dob=$('#ageForm input').value, gender=$('#ageForm select').value
+    const dob=$('#ageForm input[type=date]').value, gender=$('#ageForm').elements.gender.value
     if(!dob||!gender) return
-    const rowsFor=unknown=>v.sports.map(s=>{
-      const cats=s.categories.filter(c=>v.eligible(c,dob,gender)&&v.unspecifiedAge(s,c)===unknown)
-      return cats.length?`<div><b>${v.esc(s.name)}</b>${cats.map(c=>`<a href="${v.url(s,c)}">${v.esc(v.label(c.name))}${fresh && !v.open(c)?' (closed)':''}</a>`).join('')}</div>`:''
-    }).join('')
-    const rows=rowsFor(false),unknown=rowsFor(true)
-    update($('#choices'),(rows?'<p>Your matches</p>'+rows:'<p>No matches for this age and gender.</p>')+
-      (unknown?'<p>Age range unspecified</p>'+unknown:''))
+    function group(unknown){
+      let count=0
+      const rows=v.sports.map(s=>{
+        const cats=s.categories.filter(c=>v.eligible(c,dob,gender)&&v.unspecifiedAge(s,c)===unknown)
+        if(!cats.length) return ''
+        count+=cats.length
+        const title=`<img src="/sports-fest/landing/${v.image(s)}.webp" alt="" width="44" height="44"><b>${v.esc(s.name)}</b>`
+        const label=c=>v.esc(v.label(c.name))+(fresh&&!v.open(c)?' (closed)':'')
+        if(cats.length===1) return `<a class="matchRow" href="${v.url(s,cats[0])}">${title}<span>${label(cats[0])}</span><i aria-hidden="true">↗</i></a>`
+        return `<details><summary class="matchRow">${title}<span>${cats.length} categories</span><i aria-hidden="true">+</i></summary>
+          ${cats.map(c=>`<a class="matchOption" href="${v.url(s,c)}">${label(c)}<i aria-hidden="true">↗</i></a>`).join('')}</details>`
+      }).join('')
+      if(!count) return unknown?'':'<p>No matches for this age and gender.</p>'
+      const heading=unknown?'Age range unspecified':count+(count===1?' matching category':' matching categories')
+      return `<p>${heading}</p><div class="matchList">${rows}</div>`
+    }
+    update($('#choices'),group(false)+group(true))
   }
   function renderDetail(){
     const box=$('#sportView')
@@ -175,7 +185,7 @@
     setText($('[data-faq="dates"] p'),'From '+v.date(event.registration.opensAt,true)+' to '+v.date(event.registration.closesAt,true)+'.')
     setText($('[data-faq="age"] li'),'You must be younger than the age limit on '+v.date(event.ageReferenceDate)+'.')
     setText($('#ageNote'),'Age on '+v.date(event.ageReferenceDate)+' · Details stay on this device.')
-    $('#ageForm input').max=event.ageReferenceDate
+    $('#ageForm input[type=date]').max=event.ageReferenceDate
     if(fresh && params.get('filter')==='open') filter='open'
     renderCards()
     if(sport) renderDetail()
@@ -203,9 +213,9 @@
       const panel=$('#checker')
       panel.hidden=!panel.hidden
       e.currentTarget.setAttribute('aria-expanded',String(!panel.hidden))
-      if(!panel.hidden) $('#ageForm input').focus({preventScroll:true})
+      if(!panel.hidden) panel.scrollIntoView({block:'nearest'})
     }
-    $('#ageForm').onsubmit=e=>{e.preventDefault();choices()}
+    $('#ageForm').onsubmit=e=>{e.preventDefault();choices();$('#choices').scrollIntoView({block:'nearest'})}
     $('#ageForm').oninput=()=>update($('#choices'),'')
     $('#sportView').onclick=e=>{
       const button=e.target.closest('[data-category]')
