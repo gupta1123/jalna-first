@@ -1,0 +1,131 @@
+.home{--paper:#f6f7f4;--ink:#102933;--teal:#06746e;--rule:#09252f26}
+.home .head{border-color:var(--rule)}
+.forumIntro{overflow:hidden}
+.lead .actions{pointer-events:auto}
+.lead p{max-width:24.7em;font-size:clamp(17px,1.375vw,23px);line-height:1.48;letter-spacing:-.018em;font-weight:435;color:#394e53}
+.local{display:flex;gap:14px;align-items:center;color:var(--teal);font-size:clamp(18px,1.45vw,24px)}
+.stripes{display:flex;gap:2px;transform:skewX(-24deg);margin-left:4px}
+.stripes i{height:17px;width:6px;background:#fe5726}
+.lead .actions{margin-top:clamp(28px,2.7vw,48px)}
+.lead .btn{background:#102e3a;gap:22px}
+.lead .btn:hover{background:var(--teal)}
+.lead .btn:hover .icon{transform:translateY(3px)}
+.newEvent{background:#102832;position:relative;color:white;overflow:hidden}
+.newEvent .frame{display:flex;align-items:center;gap:2.2vw;min-height:clamp(139px,11vw,184px)}
+.festivalSign{width:18%;position:relative;align-self:stretch;flex:none}
+.festivalSign svg{width:177%;height:102%;position:absolute;right:-10%;top:0;color:#fa5c22}
+.festivalSign img{height:143%;position:absolute;max-width:none;top:5%;left:5%;transform:rotate(-9deg)}
+.newEvent .micro{color:#e3eeee;font-weight:590}
+.newEvent .micro b{background:#ff733e}
+.newEvent h2{font-weight:530;font-size:clamp(23px,2.35vw,42px);color:white}
+.when{margin-inline:auto;display:grid;gap:.6em;line-height:1.24;font-size:clamp(14px,1.06vw,18px);font-weight:430}
+.when .icon{margin-right:10px;transform:translateY(-1px)}
+.when a:hover{text-decoration:underline}
+.newEvent .btn{background:white;color:var(--ink);gap:17px}
+.area button span{color:var(--ink);display:flex;align-items:center;gap:13px}
+.area button span:before{content:'';width:9px;height:9px;border-radius:10px;background:var(--chip)}
+.home .info{margin-left:58px}
+.home #focusPicture{border-radius:0}
+.home #focusPicture>div{border-radius:2px}
+@media(min-width:1900px){.start{min-height:765px}.lead{padding:70px 0}}
+@media(max-width:1110px){
+.lead p{max-width:95%}
+.lead .actions{gap:22px}
+.lead .actions .btn,.lead .lineLink{font-size:14px;gap:11px}
+.festivalSign{width:15%}
+.festivalSign img{height:125%;top:14%;left:-6%}
+.newEvent .frame{gap:2vw}
+}
+@media(max-width:940px){
+.home header:has(nav.open) img{filter:brightness(0) invert(1)}
+.lead p{font-size:16px;max-width:93%}
+.lead .actions{gap:16px}
+.lead .actions .btn,.lead .lineLink{font-size:13px;gap:7px}
+.lead .btn{padding:0 16px}
+.newEvent .frame{display:grid;grid-template-columns:19% 1fr auto;gap:10px 30px;padding:24px 0}
+.newEvent .when{margin:0;display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
+.when .icon{margin-right:5px}
+.festivalSign{width:100%;grid-row:1/3}
+.festivalSign img{height:180%;top:-18%;left:0}
+.festivalSign svg{height:195%;top:-45%}
+.newEvent .btn{grid-column:3;grid-row:1/3;font-size:14px;gap:10px}
+}
+@media(max-width:760px){
+.lead p{font-size:clamp(16px,3.1vw,19px);max-width:min(100%,455px)}
+.local{font-size:17px}
+.stripes i{width:4px;height:14px}
+.lead .actions{gap:22px;margin-top:22px}
+.lead .actions .btn,.lead .lineLink{font-size:14px;gap:10px}
+.newEvent .frame{grid-template-columns:24% 1fr;gap:13px 5vw}
+.newEvent .when{flex-direction:column;gap:6px}
+.newEvent .btn{grid-column:2;grid-row:3;justify-self:start;height:42px}
+.festivalSign{grid-row:1/4}
+.festivalSign img{height:auto;width:190%;top:1%;left:-61%}
+.festivalSign svg{width:290%;top:-18%;right:-18%;height:130%}
+.home .info{margin-left:0}
+}
+@media(max-width:510px){
+.festivalSign img{height:109%;width:auto;left:-30%;top:0}
+.newEvent h2{font-size:5.44vw}
+.newEvent .btn{font-size:13px;height:39px}
+}
+@media(max-width:375px){
+.lead .actions{gap:14px}
+.lead .actions .btn,.lead .lineLink{font-size:13px;gap:7px}
+
+}
+
+.home{--paper:#f7f6ef;--ink:#102a32}
+.start{position:relative;display:flex;isolation:isolate;align-items:center;min-height:clamp(555px,48.8vw,850px)}
+.lead{padding:clamp(38px,3.4vw,64px) 0 clamp(40px,3.9vw,68px);position:relative;width:42%}
+.lead h1{font:400 clamp(118px,11.7vw,207px)/1 Poster,Impact,sans-serif;letter-spacing:-.026em;text-transform:uppercase;margin:.12em 0 .15em -.015em;transform:scaleX(1.12);transform-origin:left center;width:fit-content}
+.lead h1 span{color:#ff5724}
+.lead p{max-width:min(23em,96%);text-wrap:pretty;font-size:clamp(16px,1.28vw,21px)}
+.lead .actions{margin-top:clamp(23px,2.2vw,42px)}
+.local{letter-spacing:-.015em;line-height:1}
+
+.cityPrint{position:absolute;bottom:0;left:36%;width:70.7%;aspect-ratio:850/710;max-height:98%;pointer-events:none;z-index:-1}
+.cityPrint>*{position:absolute;max-width:none;display:block}
+.horizon,.stream{width:100%;height:100%;top:0;left:0;overflow:visible}
+.engineer{height:82%;left:40.4%;top:20%}
+.student{height:105%;left:9%;top:2.8%}
+.roofs{clip-path:polygon(0 68%,23% 10%,100% 0,100% 100%,0 100%);bottom:-3%;width:108%;left:1%;mask-image:linear-gradient(100deg,transparent 0%,transparent 11%,black 15%)}
+.birds{animation:lift 9s ease-in-out infinite alternate}
+.dial{transform-origin:438px 388px;animation:rotate 200s linear infinite}
+@keyframes lift{to{transform:translate(6px,-9px)}}
+@media(min-width:1720px){
+.cityPrint{width:74%;left:35%}
+}
+@media(max-width:1150px) and (min-width:761px){
+.start{min-height:49vw}
+.lead{width:44%;padding:3.8vw 0 4vw}
+.lead h1{font-size:11.9vw}
+.cityPrint{left:38%;width:72%}
+.lead .actions{gap:16px}
+.lead p{font-size:clamp(14px,1.52vw,17px)}
+}
+@media(max-width:760px){
+.start{display:block;padding:0;min-height:0}
+.lead{padding:31px 0 0;width:100%}
+.lead h1{font-size:19.6vw;transform:scaleX(.95);margin:.12em 0;white-space:nowrap}
+.lead h1 br{display:none}
+
+.lead p{max-width:29em;font-size:clamp(16px,3.5vw,19px)}
+.lead .actions{margin-top:20px}
+.cityPrint{position:relative;width:112%;left:-6%;margin-top:3.6vw;max-height:none}
+}
+
+@media(max-width:365px){
+.lead p{font-size:15px}
+.lead .actions{gap:15px}
+.lead .actions .btn{padding-inline:14px}
+}
+@media(prefers-reduced-motion:reduce){.birds{animation:none}}
+@media(min-width:761px) and (max-width:825px){
+  .lead .actions .btn{padding:0 12px}
+  .lead .actions{gap:13px}
+}
+@media(max-width:425px){
+  .festivalSign img{left:-35%;height:103%}
+}
+@media(max-width:360px){.festivalSign img{left:-37%;height:99%}}

@@ -3,6 +3,7 @@ const $$=(s,el=document)=>[...el.querySelectorAll(s)]
 const toggle=$('.mobile-toggle'),menu=$('#menu'),events=$('.event-menu')
 
 const shade=$('.menuShade')
+const compact=matchMedia('(max-width:760px)')
 const reduced=matchMedia('(prefers-reduced-motion:reduce)')
 function nav(open){
   if(open===menu.classList.contains('open'))return
@@ -34,6 +35,36 @@ document.addEventListener('keydown',e=>{
 matchMedia('(max-width:940px)').addEventListener('change',()=>nav(false))
 window.addEventListener('pageshow',()=>nav(false))
 
+// Share one figure across the wide two-column view and the phone accordion.
+const areas=$$('[data-area]'),picture=$('#focusPicture')
+function placePicture(){
+  if(!picture)return
+  const active=$('.area.selected .info')
+  if(compact.matches && active)active.prepend(picture)
+  else $('#work').append(picture)
+  picture.hidden=compact.matches&&!active
+}
+placePicture()
+compact.addEventListener('change',placePicture)
+areas.forEach((btn,n)=>btn.onclick=()=>{
+  const opening=btn.getAttribute('aria-expanded')!=='true'
+  areas.forEach((item,k)=>{
+    const active=opening&&k===n
+    item.setAttribute('aria-expanded',String(active))
+    item.closest('.area').classList.toggle('selected',active)
+    $('#info-'+k).hidden=!active
+    $$('img',picture)[k].hidden=k!==n
+  })
+  $('figcaption',picture).firstElementChild.textContent=$('img:not([hidden])',picture).alt
+  $('figcaption',picture).lastElementChild.textContent='0'+(n+1)+' / 05'
+  placePicture()
+  if(opening&&compact.matches){
+    const bounds=btn.closest('.area').getBoundingClientRect()
+    const margin=$('header').offsetHeight
+    if(bounds.top<margin||bounds.bottom>innerHeight)
+      btn.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
+  }
+})
 const meet=$('.meet')
 if(meet){
   const links=$$('.readout a',meet)
@@ -119,4 +150,31 @@ if(meet){
     ready=true
     schedule()
   })
+}
+
+const issues=$$('[data-issue]')
+if(issues.length){
+  const pic=$('.issueShot img')
+  const grip=$('.grip')
+  let selected=0
+  function showIssue(idx){
+    selected=(idx+issues.length)%issues.length
+    const item=issues[selected]
+    issues.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===selected)))
+    pic.style.transform='translateY(-'+(selected*100/3)+'%)'
+    pic.alt=item.dataset.alt
+    $('.plotPins').style.setProperty('--pin',selected)
+    $('.reportData strong').textContent=item.dataset.issue
+    if(!reduced.matches)$('.reportData strong').animate?.([{opacity:.12,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:240})
+  }
+  issues.forEach((b,n)=>b.onclick=()=>showIssue(n))
+  let start=null
+  grip.addEventListener('touchstart',e=>{start=compact.matches&&e.touches.length===1?e.touches[0]:null},{passive:true})
+  grip.addEventListener('touchend',e=>{
+    if(!start)return
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+    if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.3)showIssue(selected+(dx<0?1:-1))
+    start=null
+  },{passive:true})
+  grip.addEventListener('touchcancel',()=>{start=null},{passive:true})
 }

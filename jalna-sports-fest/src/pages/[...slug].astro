@@ -1,5 +1,5 @@
 ---
-import '../carnival/globals.css';
+
 import App from '../carnival/App';
 
 // The Carnival landing page is served by index.html. Keep the existing React subpages.
@@ -17,9 +17,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta name="description" content="Explore event information, sports, entry fees, published rules, fixtures and results from the organisers." />
     <meta name="theme-color" content="#093C54" />
     <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
+    <link rel="stylesheet" href={base + '/landing/styles.css'} />
+    <link rel="stylesheet" href={base + '/landing/meet.css'} />
+    <link rel="stylesheet" href={base + '/landing/guide.css'} />
     <title>Sports event · Jalna First</title>
   </head>
-  <body class="antialiased">
+  <body class="fest guide-page">
     <App client:only="react" />
     <noscript>Please turn on JavaScript to load current event information, sports, fees, rules, fixtures and results.</noscript>
   </body>

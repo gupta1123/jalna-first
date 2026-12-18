@@ -3,6 +3,7 @@
   const $=selector=>document.querySelector(selector)
   const $$=selector=>Array.from(document.querySelectorAll(selector))
   const initial=JSON.parse($('#initial').textContent)
+  const festival=!!$('#festivalRoot')
   const params=new URLSearchParams(location.search)
   const overviewSteps=$$('#entrySteps span[id]').map(field=>[field,field.textContent])
   const setText=(el,text)=>{ if(el && el.textContent!==text) el.textContent=text }
@@ -22,6 +23,20 @@
     const label=(fresh?'Updated ':'Saved listing · ')+v.date(saved.generatedAt,true)+
       (fresh?'':' · Check MyJalna for openings.')
     $$('[data-stamp]').forEach(el=>setText(el,label))
+  }
+  function home(){
+    const block=$('.eventName')
+    block.hidden=v.archived
+    $$('a[href*="sports-fest/"]').forEach(a=>a.hidden=v.archived)
+    setText($('.event-menu a small'),v.range)
+    setText($('.menuEvent span'),v.range)
+    setLast($('.when span'),v.range)
+    setLast($('.when a'),v.venue)
+    $('.when a').href=v.maps
+    setLast($('.eventName .micro'),fresh?v.stageLabel:'Sports calendar')
+    const link=$('.eventName .btn')
+    link.href='/sports-fest/'+(v.playing?'#fixtures':'#sports')
+    setFirst(link,v.playing?'Fixtures & results':'Explore carnival')
   }
   function renderCards(){
     if(!Object.hasOwn(v.filters,filter)||filter==='open'&&(!fresh||!v.active)) filter='all'
@@ -124,8 +139,7 @@
     const sportLink=$('header nav a:nth-child(2)')
     sportLink.href=sport?'?view=carnival#sports':'#sports'
     const rulesLink=$('header nav a:last-child')
-    rulesLink.href=sport?'#format':'#rules'
-    rulesLink.hidden=playing&&!sport
+    rulesLink.href=sport?'#format':'/sports-fest/rules/'
     guideLink.hidden=playing
     const deadline=fresh?v.stageLabel:'Check MyJalna for availability'
     const stageMessage=fresh && event.stageMessage && event.stageMessage!==deadline ? event.stageMessage : ''
@@ -171,10 +185,11 @@
   }
   function render(){
     v=carnival(saved,initial.icons,fresh)
-    festivalPage()
+    if(festival) festivalPage()
+    else home()
   }
-  function bindControls(){
-    $('#festivalRoot').insertAdjacentHTML('beforebegin','<p class="frame notice" id="stageMessage" hidden></p><p class="frame notice" id="missing" hidden></p><p class="frame" id="archived" hidden>This Carnival has ended. <a href="/">Return to the forum</a></p>')
+  if(festival){
+    $('#festivalRoot').insertAdjacentHTML('beforebegin','<p class="frame notice" id="stageMessage" hidden></p><p class="frame notice" id="missing" hidden></p><p class="frame" id="archived" hidden>This Carnival has ended. <a href="/forum/">Return to the forum</a></p>')
     $('.filters').onclick=e=>{
       const button=e.target.closest('[data-filter]')
       if(!button) return
@@ -209,10 +224,10 @@
   async function loadData(){
     const previous=saved
     try{
-      const data=await read('site')
+      const data=await read(festival?'site':'event')
       if(!data.event?.registration||!data.event.dates||!data.generatedAt||
-        !data.sports?.every(s=>Array.isArray(s.categories))) throw Error('Incomplete listing')
-      saved=data
+        (festival&&!data.sports?.every(s=>Array.isArray(s.categories)))) throw Error('Incomplete listing')
+      saved=festival?data:{...data,sports:[]}
       fresh=true
       render()
     }catch{
@@ -220,7 +235,7 @@
       fresh=false
       render()
     }
-    if(!v.archived){
+    if(festival&&!v.archived){
       try{
         const response=await read('draws')
         if(!Array.isArray(response.draws)||!response.draws.every(d=>Array.isArray(d.entries)&&Array.isArray(d.rounds)&&d.rounds.every(Array.isArray))) throw Error('Incomplete draw')
@@ -235,7 +250,6 @@
     busy=true
     try { await loadData() } finally { busy=false }
   }
-  bindControls()
   render()
   refresh()
   setInterval(refresh,60000)

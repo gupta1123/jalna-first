@@ -43,7 +43,7 @@ function SportsCatalog({ live, SportMark }: Pick<Props, 'live' | 'SportMark'>) {
       filter === 'Youth categories' && sport.categoryDetails.some(category => category.maxAge !== null)));
   return <main className="section">
     <p className="eyebrow">{tr('FIND YOUR GAME')}</p>
-    <h1 className="page-title">{tr('{count} sports.', { count: live.sports.length })}<br /><em>{tr('Your moment.')}</em></h1>
+    <h1 className="page-title">{tr('Sports & fees')}</h1>
     <div className="catalog-head"><p>{tr('Entry fees and prizes are shown below.')}</p><div className="search"><Search size={18} /><input aria-label={tr('Search sports')} placeholder={tr('Find a sport…')} value={search} onChange={event => setSearch(event.target.value)} /></div></div>
     <div className="chips">{['All sports', 'Team sports', 'Individual & pairs', 'Youth categories'].map(label => <button key={label} className={filter === label ? 'selected' : ''} onClick={() => setFilter(label)}>{tr(label)}</button>)}</div>
     <div className="catalog">{shown.map(sport => <article className="sport-card" key={sport.name}>
@@ -65,11 +65,11 @@ function Rules({ live, SportMark }: Pick<Props, 'live' | 'SportMark'>) {
   const { t: tr } = useLanguage();
   const generalRules = asList(live.event?.generalRules).filter(rule => typeof rule === 'string' && rule.trim());
   return <main className="section narrow">
-    <p className="eyebrow">{tr('PLAY FAIR. PLAY TOGETHER.')}</p><h1 className="page-title">{tr('The game plan.')}<br /><em>{tr('The ground rules.')}</em></h1>
-    <div className="panel"><h3>{tr('General registration guidelines')}</h3>
+    <p className="eyebrow">{tr('PLAY FAIR. PLAY TOGETHER.')}</p><h1 className="page-title">{tr('Rules & formats')}</h1>
+    <details><summary><ShieldCheck size={28} /><span>{tr('General registration guidelines')}</span><Plus size={19} /></summary>
       {live.regRange && <p>{tr('Registration: {range}.', { range: live.regRange })}</p>}
       {generalRules.length ? <ul>{generalRules.map(rule => <li key={rule}>{tr(rule)}</li>)}</ul> : <p>{tr('General rules have not been published yet.')}</p>}
-    </div>
+    </details>
     {live.sports.map(sport => <details key={sport.name}>
       <summary><SportMark sport={sport.name} /><span>{tr(sport.name)}</span><Plus size={19} /></summary>
       <div className="rules-content">
@@ -77,13 +77,13 @@ function Rules({ live, SportMark }: Pick<Props, 'live' | 'SportMark'>) {
         {/* Temporarily hidden; keep the backend-driven match formats for later.
         {sport.format.length > 0 && <><h4>{tr('Match formats')}</h4><ul className="public-formats">{sport.format.map((format, index) => <li key={`${index}-${format}`}>{tr(format)}</li>)}</ul></>}
         */}
-        {sport.categoryDetails.map(category => <section className="published-rule" key={category.event}>
-          <h4>{tr(category.name)}</h4>
+        {sport.categoryDetails.map(category => <details className="published-rule" key={category.event}>
+          <summary>{tr(category.name)} <Plus size={16} /></summary>
           {category.approved !== null && <span className="badge">{tr(category.approved ? 'Approved' : 'Draft / needs approval')}</span>}
           <CategoryFacts category={category} locale={live.locale} />
           {category.description && <p>{tr(category.description)}</p>}
           {category.rulesText ? <p className="public-rule-text">{tr(category.rulesText)}</p> : <p className="muted">{tr('Detailed rules have not been published for this category yet.')}</p>}
-        </section>)}
+        </details>)}
       </div>
     </details>)}
   </main>;
@@ -105,7 +105,7 @@ function Schedule({ live, Bracket }: Pick<Props, 'live' | 'Bracket'>) {
   }, []);
   const shown = state.draws.filter(draw => !filter || draw.event?.startsWith(`${filter}|`));
   return <main className="section">
-    <p className="eyebrow">{tr('FOLLOW THE ACTION')}</p><h1 className="page-title">{tr('Every match.')}<br /><em>{tr('Every moment.')}</em></h1>
+    <p className="eyebrow">{tr('FOLLOW THE ACTION')}</p><h1 className="page-title">{tr('Fixtures & results')}</h1>
     <EventFacts live={live} />
     {live.days.length > 0 && <div className="day-grid">{live.days.map(day => <article key={day.date}><span className="eyebrow">{day.weekday} / {day.month}</span><strong>{day.day}</strong><h3>{tr(day.title)}</h3><p>{tr(day.summary)}</p></article>)}</div>}
     <div className="section-heading"><h2>{tr('Published draws.')}</h2><select aria-label={tr('Filter fixtures by sport')} value={filter} onChange={event => setFilter(event.target.value)}><option value="">{tr('All sports')}</option>{live.sports.map(sport => <option key={sport.name}>{sport.name}</option>)}</select></div>

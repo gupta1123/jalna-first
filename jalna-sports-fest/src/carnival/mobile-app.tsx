@@ -1,6 +1,6 @@
 'use client';
 
-import Link from './site-link';
+import { withBase } from './base';
 import { ArrowUpRight, CalendarDays, MapPin, Smartphone } from 'lucide-react';
 import { useLanguage } from './language';
 import { useLiveSite } from './live';
@@ -16,12 +16,13 @@ export default function MobileAppPage() {
   return (
     <main className="section narrow">
       <p className="eyebrow"><Smartphone size={15} />{tr('REGISTRATION IS IN THE APP')}</p>
-      <h1 className="page-title">{tr('Ready to play?')}<br /><em>{tr('Use MyJalna mobile.')}</em></h1>
-      <p className="intro">{tr('This website is for event information, sports, rules, fixtures and results.')}</p>
-      {live.event?.registration?.channel && <p>{tr(live.event.registration.channel)}</p>}
+      <h1 className="page-title">{tr('How to register')}</h1>
+
+      <p className="intro">{tr('Register in MyJalna')}</p>
       <div className="panel">
-        <h3>{tr('How to register')}</h3>
-        {(live.event?.registrationSteps||[]).map((step: {title: string; summary: string},index: number) => <p key={index}><b>{tr(step.title)}</b><br />{tr(step.summary)}</p>)}
+        {live.loading && <p role="status">Loading steps…</p>}
+        {live.error && <button className="btn" onClick={live.reload}>{tr('Try again')}</button>}
+        {(live.event?.registrationSteps||[]).map((step: {title: string; summary: string},index: number) => <p key={index}><b>{index+1}. {tr(step.title)}</b><br />{tr(step.summary)}</p>)}
         <div className="store-links">
           <a className="btn" href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">{tr('Get it on Google Play')} <ArrowUpRight size={18} /></a>
           <a className="btn" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">{tr('Download on the App Store')} <ArrowUpRight size={18} /></a>
@@ -33,7 +34,7 @@ export default function MobileAppPage() {
         <MapPin />
         <div><b>{tr(live.venue)}</b><p>{tr('Fixtures and results will be published on this website.')}</p></div>
       </div>}
-      <Link className="text-link" href="/sports">{tr('Explore sports and entry fees')} <ArrowUpRight size={17} /></Link>
+      <a className="text-link" href={withBase("/#sports")}>{tr('Explore sports and entry fees')} <ArrowUpRight size={17} /></a>
     </main>
   );
 }
