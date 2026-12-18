@@ -35,7 +35,7 @@
     $('.when a').href=v.maps
     setLast($('.eventName .micro'),fresh?v.stageLabel:'Sports calendar')
     const link=$('.eventName .btn')
-    link.href='/sports-fest/'+(v.playing?'#fixtures':'#sports')
+    link.href=v.playing?'/sports-fest/#fixtures':'/sports-fest/'
     setFirst(link,v.playing?'Fixtures & results':'Explore carnival')
   }
   function renderCards(){
