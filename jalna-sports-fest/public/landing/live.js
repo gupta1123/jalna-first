@@ -189,7 +189,7 @@
     else home()
   }
   if(festival){
-    $('#festivalRoot').insertAdjacentHTML('beforebegin','<p class="frame notice" id="stageMessage" hidden></p><p class="frame notice" id="missing" hidden></p><p class="frame" id="archived" hidden>This Carnival has ended. <a href="/forum/">Return to the forum</a></p>')
+    $('#festivalRoot').insertAdjacentHTML('beforebegin','<p class="frame notice" id="stageMessage" hidden></p><p class="frame notice" id="missing" hidden></p><p class="frame" id="archived" hidden>This Carnival has ended. <a href="/">Return to the forum</a></p>')
     $('.filters').onclick=e=>{
       const button=e.target.closest('[data-filter]')
       if(!button) return

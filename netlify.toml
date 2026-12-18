@@ -31,3 +31,13 @@
   to = "/industrial-summit/:splat"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/forum"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/jalna-first"
+  to = "/"
+  status = 301

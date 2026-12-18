@@ -35,7 +35,7 @@ function Guide() {
   const registration = ['mobile-app', 'register', 'login', 'dashboard', 'workflow'].includes(page);
   return <>
     <div className="guide-bar frame">
-      <a className="guide-logo" href="/forum/">
+      <a className="guide-logo" href="/">
         <img src={withBase('/landing/mark.png')} width="46" height="46" alt="" />
         <span>Jalna First<small>Citizen Forum</small></span>
       </a>
@@ -43,7 +43,7 @@ function Guide() {
     </div>
     {registration ? <MobileAppPage /> : page === 'privacy' ? <Privacy /> : <EventPage page={page} />}
     <footer className="guide-links"><div className="frame">
-      <a href="/forum/">{t('Back to the forum')}</a>
+      <a href="/">{t('Back to the forum')}</a>
       <a href={withBase('/#sports')}>{t('Sports & fees')}</a>
       <a href={withBase('/schedule/')}>{t('Fixtures & results')}</a>
       <a href={withBase('/rules/')}>{t('Rules & formats')}</a>
