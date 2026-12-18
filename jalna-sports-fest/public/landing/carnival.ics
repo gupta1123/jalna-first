@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Jalna First//Carnival 2027//EN
+BEGIN:VEVENT
+UID:jalna-sports-carnival-2027@jalnafirst.in
+DTSTAMP:20261218T080059Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270116
+SUMMARY:Jalna Sports Carnival
+LOCATION:Krida Sankul\, Jalna\, Maharashtra
+URL:https://jalnafirst.in/sports-fest/
+END:VEVENT
+END:VCALENDAR

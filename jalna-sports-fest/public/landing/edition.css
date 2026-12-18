@@ -1,0 +1,118 @@
+
+.meet:not(.paused) .timed .icon:last-child,.paused .timed .icon:first-child{display:none}
+.timed .icon{width:1.08em;height:1.08em}
+.paused .pass,.paused .spin{animation-play-state:paused}
+.readout a:hover{text-decoration:underline;text-underline-offset:3px}
+.readout a,.game{text-decoration:none}
+.cupMap{width:44%;color:#6c716a;position:relative}
+.cupMap>svg:first-child{display:block;width:100%}
+.cupMap .progression{stroke:#ff632c}
+.cupMap>.icon{position:absolute;left:50%;top:50%;translate:-50% -50%;width:8%;height:auto;color:var(--ink)}
+.fixtureRow p+.btn,#registration .inline{margin-top:25px}
+.crumbs,.crumbs>*,.otherGames,.otherGames a,.exhibit>div+div{display:flex;align-items:center}
+.crumbs{padding-block:20px;gap:24px;font-weight:540;letter-spacing:-.02em;font-size:14px}
+.crumbs>*{gap:9px}
+.crumbs a{font-weight:720}
+.crumbs a:hover,.sheetActions a+a:hover,.exhibit a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs span:nth-child(2){border-left:1px solid var(--rule);padding-left:24px}
+.crumbs span .icon{width:.9em}
+.crumbs span:last-child{margin-left:auto;letter-spacing:.1em;font-size:13px;font-variant-numeric:tabular-nums}
+.statHero{display:grid;grid-template-columns:52% 42%;gap:6%;align-items:start;padding-block:clamp(18px,1.5vw,32px) 26px}
+.product .season b{color:var(--sp)}
+.product h1{font:400 clamp(72px,8.05vw,136px)/1.05 Poster,Impact,sans-serif;font-variation-settings:normal;text-transform:uppercase;letter-spacing:-.028em;margin:.17em 0 .26em -.012em}
+.catStrip{display:flex;flex-wrap:wrap;gap:7px;max-width:45em}
+.catStrip button{font-size:clamp(13px,1.03vw,18px);font-weight:580;letter-spacing:-.02em;border:1px solid #17171652;background:transparent;padding:.62em .96em;border-radius:5px;transition:color .2s,background .2s}
+.catStrip button:hover{border-color:var(--ink)}
+.catStrip button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.category .state{margin-top:24px}
+.category dl{grid-template-columns:1.28fr 1fr 1fr 1fr;margin:15px 0 20px;padding-block:20px;gap:12px}
+.category dt{font-size:clamp(12px,.93vw,15px);color:#545451;font-weight:510}
+.category dd{font-size:clamp(16px,1.4vw,25px);letter-spacing:-.045em;font-weight:700}
+.category p{font-size:clamp(16px,1.2vw,20px);line-height:1.55;max-width:60ch}
+.sheetActions{margin:28px 0 0}
+.sheetActions .btn{border-radius:6px}
+.sheetActions a+a{font-size:clamp(14px,1.08vw,18px);font-weight:630;letter-spacing:-.022em}
+.sheetActions a+a .icon,.exhibit .icon{width:1em;height:1em;margin-left:.4em}
+.exhibit>div:first-child{position:relative;aspect-ratio:1.075;overflow:hidden;border-radius:5px;background:var(--sp);isolation:isolate}
+.exhibit img{position:absolute;width:100%;height:100%;object-fit:cover}
+.exhibit>div:first-child svg{position:absolute;inset:0;width:100%;height:100%;color:var(--sp)}
+.exhibit>div:first-child span{position:absolute;bottom:4%;right:4%;color:white;font:400 clamp(87px,10vw,181px)/1 Poster;letter-spacing:-.035em;text-shadow:0 1px 15px #2223}
+.exhibit>div+div{justify-content:space-between;margin-top:15px;font-weight:600;font-size:clamp(14px,1.05vw,18px)}
+.smallPrint{color:#5e5c58;font-size:14px;padding:9px 0 42px}
+.formatBlock{display:grid;grid-template-columns:42% 52%;gap:6%;border-block:1px solid var(--rule);padding-block:clamp(55px,5.2vw,96px)}
+.formatBlock .kicker{color:var(--ink)}
+.formatBlock .point{color:var(--sp)}
+.fest .formatBlock h2{font:400 clamp(47px,5vw,84px)/1.14 Poster;text-transform:uppercase;letter-spacing:-.015em}
+.formatBlock p{max-width:38ch;margin:18px 0 26px;font-size:clamp(16px,1.25vw,21px)}
+.regulations summary{text-transform:capitalize}
+.regulations details:first-child summary{padding-top:0}
+.regulations ul{margin:0 0 24px;padding-left:1.15em;font-size:clamp(16px,1.17vw,20px)}
+.regulations li+li{margin-top:10px}
+.regulations li::marker{color:var(--sp)}
+.otherGames{justify-content:space-between;gap:12px;padding-block:26px;border-bottom:1px solid var(--rule)}
+.otherGames a{gap:12px;font-weight:600;font-size:clamp(20px,2vw,36px);letter-spacing:-.045em}
+.otherGames a:hover .icon{color:var(--sp)}
+@media(max-width:1060px){
+.statHero{grid-template-columns:53% 43%;gap:4%}
+.category dl{grid-template-columns:repeat(2,1fr)}
+.catStrip button{padding:.65em .8em}
+}
+@media(min-width:551px) and (max-width:940px){
+.readout{display:block}
+.readout a{font-size:13px;padding-left:8px;gap:4px}
+.readout a span{display:none}
+.switcher{gap:7px}
+.switcher>div+div button{width:32px}
+.switcher>div+div{gap:4px}
+}
+@media(max-width:760px){
+.cupMap{width:100%;max-width:450px}
+.statHero,.formatBlock{grid-template-columns:minmax(0,1fr);gap:34px}
+.crumbs{padding:16px 0;gap:15px}
+.crumbs span:nth-child(2){display:none}
+.product{display:contents}
+.exhibit{grid-row:3}
+.exhibit>div:first-child{aspect-ratio:2.22}
+.exhibit>div:first-child span{font-size:16vw}
+.exhibit>div+div{font-size:13px;margin-top:10px}
+.statHero{gap:18px;padding-block:12px 20px}
+.product h1{font-size:13.6vw;margin:0}
+.category .state{margin-top:0}
+.category dl{padding:15px 0}
+.category dd{font-size:20px}
+.sheetActions{margin:4px 0;gap:16px}
+.sheetActions .btn{font-size:14px;padding-inline:1.1em}
+.smallPrint{font-size:13px}
+.otherGames a{font-size:18px;gap:6px}
+}
+@media(max-width:550px){
+.p0{top:31%;width:50%;left:52%}
+.meet h1{font-size:16.4vw}
+.switcher>div+div button{width:32px}
+.meet .switcher{gap:7px}
+.switcher>div+div{gap:5px}
+}
+@media(max-width:625px) and (min-width:551px){
+.readout a{font-size:12px}
+.meet .actions{gap:10px}
+.switcher>div+div button{width:29px}
+}
+@media(max-width:380px){
+.sheetActions{gap:14px;flex-wrap:wrap}
+.sheetActions .btn,.sheetActions a+a{font-size:13px}
+.otherGames a{font-size:16px}
+}
+
+.category .state[data-available=true]{color:#146840}
+.raceSpot{position:absolute;inset:5% 20% 10% 24%;pointer-events:auto;touch-action:pan-y pinch-zoom}
+@media(max-width:760px){
+.raceSpot{inset:12% 7% 19% 37%}
+}
+@media(max-width:550px){
+.raceSpot{inset:37% 0 17% 45%}
+}
+@media(max-width:585px) and (min-width:551px){
+.meetTitle .actions>*{font-size:12px}
+.meet .actions .btn{padding-inline:.95em}
+.switcher{gap:3px}
+}

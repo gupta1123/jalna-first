@@ -1,0 +1,106 @@
+/* Carnival additions use the existing typography, colour tokens and spacing. */
+.findRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:20px 0}
+.findRow #matchCount{margin:0;white-space:normal}
+#checkToggle{display:flex;align-items:center;gap:8px;font-weight:650;font-size:15px}
+#checkToggle[aria-expanded=true] svg,.draw[open] summary svg{transform:rotate(180deg)}
+#checker{border-block:1px solid var(--rule);padding:24px 0;margin-bottom:30px}
+#ageForm,#choices>div{display:flex;align-items:end;flex-wrap:wrap;gap:14px}
+#ageForm label{display:grid;gap:5px;font-size:14px;font-weight:600}
+#ageForm input,#ageForm select{font:inherit;background:transparent;min-width:165px;color:var(--ink);border:1px solid #999;border-radius:5px;padding:8px;height:46px}
+#ageForm .btn{height:46px;border-radius:5px}
+#choices>div{align-items:center;gap:8px;margin-top:14px}
+#choices a{padding:6px 10px;border:1px solid #999;border-radius:5px;font-size:14px}
+#choices a:hover{background:var(--ink);color:white}
+#choices b{min-width:130px}
+#ageNote,#choices p{margin-top:14px;font-size:14px}
+.fest .games{align-items:start}
+.fest .game{align-items:start}
+.fest .game small{display:block;line-height:1.35;margin-top:4px}
+.category p:empty{display:none}
+.notice{padding:12px 16px;border-left:3px solid #ef6027;background:#f9eadc;color:#452611}
+.notice a,#archived a{text-decoration:underline}
+#archived{padding:100px 0}
+#draws:not(:empty){padding-bottom:60px}
+.draw{border-top:1px solid #ffffff50}
+.draw summary{font-size:clamp(19px,2vw,32px);font-weight:600;padding:20px 0;display:flex;justify-content:space-between;gap:15px}
+.draw[open] summary svg{transform:rotate(45deg)}
+.draw h3,.draw h4{color:#ffa47e;margin:20px 0 8px}
+.match{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;border-top:1px solid #ffffff21;padding:14px 0;overflow-wrap:anywhere}
+.fest .deadline{max-width:19em}
+.fest .deadline .window{line-height:1.3}
+.fest .playHead{flex-wrap:wrap}
+.newEvent .micro{letter-spacing:.055em;line-height:1.4}
+@media(max-width:760px){
+ .match{grid-template-columns:1fr;gap:5px}
+ .match span:empty{display:none}
+ .fest .playHead .filters{flex-wrap:wrap}
+ .fest .playHead .filters button{padding-inline:2px}
+ #ageForm label,#choices b{width:100%}
+ #ageForm input,#ageForm select{width:100%;min-width:0}
+ .findRow{margin-top:14px}
+ .findRow #matchCount,#checkToggle{font-size:14px}
+ .fest .sheetActions{flex-wrap:wrap}
+ .fest .meetTitle .actions{flex-wrap:wrap;row-gap:7px}
+}
+@media(max-width:355px){.fest .meet .timingMark{display:none}}
+@media(max-width:550px){
+ .fest .game .cardText small{line-height:1.4;text-wrap:pretty}
+ .fest .game .cardText small:last-child{font-size:12px}
+}
+.carnivalIntro{display:grid;grid-template-columns:1fr 3fr;align-items:baseline;gap:1.4vw;padding-bottom:clamp(26px,3.6vw,60px);margin-bottom:clamp(32px,4vw,65px);border-bottom:1px solid var(--rule)}
+.carnivalIntro p{font-size:clamp(20px,1.8vw,30px);letter-spacing:-.035em;line-height:1.38;max-width:66ch;text-wrap:balance}
+.entryHead{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px}
+.entryHead .catStrip:has(button+button){flex-basis:100%}
+.category .entryHead .state{margin:0;line-height:1.4}
+.category .matchDay{display:grid;gap:10px}
+.category .matchDay p{display:grid;grid-template-columns:6.4em minmax(0,1fr);align-items:baseline;line-height:1.42;max-width:none;font-size:clamp(15px,1.08vw,18px);gap:12px;text-wrap:balance}
+.matchDay b{font-weight:640}
+.matchDay span{color:#41433e}
+.statHero .sheetActions{justify-content:flex-start;align-items:center;margin-top:24px;gap:clamp(18px,2vw,34px)}
+.statHero .sheetActions a+a{display:inline-flex;align-items:center}
+@media(min-width:1061px){
+ .category dl{grid-template-columns:repeat(var(--stats),minmax(0,1fr));margin-block:18px;padding-block:16px}
+ .category dd{font-size:clamp(16px,1.32vw,23px)}
+}
+@media(max-width:760px){
+ .entryHead{gap:12px}
+ .entryHead .catStrip{margin-top:0}
+ .entryHead .catStrip:has(button:only-child){display:flex}
+ .category .matchDay p{grid-template-columns:5.65em minmax(0,1fr);gap:9px;font-size:14px}
+ .statHero .sheetActions{margin:4px 0;justify-content:space-between;gap:10px}
+ .entryHead .state{font-size:13px}
+}
+#choices p{margin-top:22px;font-weight:660}
+#registration .entryWindow{font-size:clamp(16px,1.15vw,20px);font-weight:620;margin:16px 0}
+#entrySteps{list-style:none;padding:0;counter-reset:step;margin:0 0 28px;max-width:53ch}
+#entrySteps li{counter-increment:step;display:grid;grid-template-columns:2em 1fr;gap:2px 12px;padding:13px 0;border-top:1px solid var(--rule)}
+#entrySteps li::before{content:counter(step,decimal-leading-zero);grid-row:span 2;font:400 22px/1.25 Poster,Impact,sans-serif;color:#a03d18}
+#entrySteps b{font-size:18px;letter-spacing:-.025em}
+#entrySteps a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+ .carnivalIntro{grid-template-columns:1fr;gap:12px}
+ #entrySteps li{gap:2px 6px}
+}
+
+@media(max-width:1060px){
+ .category dl:has(>div:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr));column-gap:8px}
+ .category dl:has(>div:nth-child(5):last-child)>div{grid-column:span 2}
+ .category dl:has(>div:nth-child(5):last-child)>div:nth-child(-n+2){grid-column:span 3}
+}
+@media(max-width:365px){
+ .category dl:has(>div:nth-child(5)) dt{font-size:12px}
+}
+/* Keep the card price and the prize together when there is room for both. */
+.fest .game .cardFees{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px}
+.cardFees span{white-space:nowrap}
+.cardFees span+span{padding-left:8px;border-left:1px solid #17171640}
+.guide .faqs ul{margin:0 0 1.3em;padding-left:1.15em;font-size:clamp(16px,1.12vw,19px)}
+.guide .faqs li+li{margin-top:7px}
+.guide .faqs li::marker{color:#a03d18}
+.regulations summary{text-transform:none}
+.regulations li,.guide .faqs li,.guide .faqs p,#entrySteps span{max-width:58ch;text-wrap:pretty}
+#entrySteps span{line-height:1.42}
+@media(max-width:1250px){
+ .fest .game .cardFees{flex-direction:column;gap:2px}
+ .cardFees span+span{padding:0;border:none}
+}
