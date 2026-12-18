@@ -23,10 +23,10 @@ function CategoryFacts({ category, locale }: { category: Category; locale: strin
   const roster = rosterLabel(category);
   const fee = formatAmount(category.fee, category.feeCurrency, locale);
   return <dl className="public-facts">
-    {roster && <div><dt>{tr('Players per entry')}</dt><dd>{roster}</dd></div>}
+    {roster && <div><dt>{tr('Players per entry')}</dt><dd>{tr(roster)}</dd></div>}
     {category.entryType && <div><dt>{tr('Entry type')}</dt><dd className="public-capitalize">{tr(category.entryType)}</dd></div>}
     {category.format && <div><dt>{tr('Tournament format')}</dt><dd className="public-capitalize">{tr(category.format.replaceAll('_', ' '))}</dd></div>}
-    <div><dt>{tr('Entry fee')}</dt><dd>{fee || tr('Fee to be announced')}{fee && category.feeUnit && <small> / {tr(category.feeUnit)}</small>}</dd></div>
+    <div><dt>{tr('Entry fee')}</dt><dd>{fee ? tr(fee) : tr('Fee to be announced')}{fee && category.feeUnit && <small> / {tr(category.feeUnit)}</small>}</dd></div>
     {category.prizes.length > 0 && <div><dt>{tr('Prizes')}</dt><dd>{category.prizes.map(value => formatAmount(value, category.feeCurrency, locale)).join(' / ')}</dd></div>}
     {category.ageReferenceDate && !Number.isNaN(new Date(`${category.ageReferenceDate}T12:00:00Z`).getTime()) && <div><dt>{tr('Age reference date')}</dt><dd>{new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${category.ageReferenceDate}T12:00:00Z`))}</dd></div>}
   </dl>;
@@ -51,7 +51,7 @@ function SportsCatalog({ live, SportMark }: Pick<Props, 'live' | 'SportMark'>) {
       <h3>{tr(sport.name)}</h3>{sport.desc && <p>{tr(sport.desc)}</p>}
       <div className="public-category-list">{sport.categoryDetails.map(category => <div key={category.event}>
         <b>{tr(category.name)}</b>
-        <span>{formatAmount(category.fee, category.feeCurrency, live.locale) || tr('Fee to be announced')}{category.fee !== null && category.feeUnit && <small> / {tr(category.feeUnit)}</small>}</span>
+        <span>{tr(formatAmount(category.fee, category.feeCurrency, live.locale) || 'Fee to be announced')}{category.fee !== null && category.feeUnit && <small> / {tr(category.feeUnit)}</small>}</span>
         {category.prizes.length > 0 && <small className="public-category-prizes">{tr('Prizes')}: {category.prizes.map(value => formatAmount(value, category.feeCurrency, live.locale)).join(' / ')}</small>}
         {category.registrationOpen !== null && <small>{tr(category.registrationOpen ? 'Registration open' : 'Not accepting entries')}</small>}
       </div>)}</div>
@@ -108,7 +108,7 @@ function Schedule({ live, Bracket }: Pick<Props, 'live' | 'Bracket'>) {
     <p className="eyebrow">{tr('FOLLOW THE ACTION')}</p><h1 className="page-title">{tr('Fixtures & results')}</h1>
     <EventFacts live={live} />
     {live.days.length > 0 && <div className="day-grid">{live.days.map(day => <article key={day.date}><span className="eyebrow">{day.weekday} / {day.month}</span><strong>{day.day}</strong><h3>{tr(day.title)}</h3><p>{tr(day.summary)}</p></article>)}</div>}
-    <div className="section-heading"><h2>{tr('Published draws.')}</h2><select aria-label={tr('Filter fixtures by sport')} value={filter} onChange={event => setFilter(event.target.value)}><option value="">{tr('All sports')}</option>{live.sports.map(sport => <option key={sport.name}>{sport.name}</option>)}</select></div>
+    <div className="section-heading"><h2>{tr('Published draws.')}</h2><select aria-label={tr('Filter fixtures by sport')} value={filter} onChange={event => setFilter(event.target.value)}><option value="">{tr('All sports')}</option>{live.sports.map(sport => <option key={sport.name} value={sport.name}>{tr(sport.name)}</option>)}</select></div>
     {state.loading ? <p role="status">{tr('Loading fixtures…')}</p> : state.error ? <p role="alert">{tr('Fixtures are temporarily unavailable. Please try again shortly.')}</p> : !shown.length ? <p>{tr('No draws are published for this selection yet.')}</p> : shown.map(draw => <div className="panel" key={draw.event}><h3>{draw.event.split('|').map((part: string) => tr(part)).join(' · ')}</h3>{draw.champion && <p>{tr('Champion')}: {draw.champion}</p>}<Bracket draw={draw} /></div>)}
   </main>;
 }

@@ -87,7 +87,7 @@ function describe(site: Site | null, locale: string) {
 }
 
 export function useLiveSite() {
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const locale = languages.find(item => item.code === language)?.locale || 'en-IN';
   const [state, setState] = useState({ site: cached, loading: !cached, error: '' });
   const reload = useCallback(() => {
@@ -105,7 +105,7 @@ export function useLiveSite() {
   }, []);
   const description = useMemo(() => describe(state.site, locale), [state.site, locale]);
   useEffect(() => {
-    if (description.name) document.title = [description.name, description.season].filter(Boolean).join(' · ');
+    if (description.name) document.title = [description.name, description.season].filter(Boolean).map(part => t(part)).join(' · ');
   }, [description.name, description.season, language]);
   return { ...description, loading: state.loading, error: state.error, reload };
 }

@@ -1,0 +1,33 @@
+.jf-language{font:600 14px/1.5 DM,system-ui,sans-serif;padding:7px 8px;border:1px solid #768483;border-radius:6px;background:#fafaf6;color:#142e34;cursor:pointer;max-width:120px}
+.head #menu{gap:clamp(16px,2vw,38px)}
+.htop .jf-language{margin-left:auto}
+.htop .site-switch{margin-left:0}
+html:is([lang=hi],[lang=mr]) body{font-family:DM,Mukta,system-ui,sans-serif}
+html:is([lang=hi],[lang=mr]) :is(h1,h2,h3,.brand span,.brand small,.guide-logo,.guide-logo small,.event-title,.page-title,.event-label,.season,.eyebrow,.kicker,.tag,.btn,.head nav,.head a,.guide-bar,.area button,.meta span,.chip,.game b,.regulations summary,.launch,.filters button){
+ letter-spacing:0;word-spacing:normal;line-height:1.35;font-family:DM,Mukta,system-ui,sans-serif
+}
+html:is([lang=hi],[lang=mr]) .meet h1{font-size:clamp(56px,7.2vw,122px);line-height:1.13}
+html:is([lang=hi],[lang=mr]) .lead h1{font-size:clamp(70px,9vw,160px);line-height:1.14}
+html:is([lang=hi],[lang=mr]) :is(.hero .l1,.hero .l2){font:700 5vw/1.2 Mukta,sans-serif;letter-spacing:0}
+html:is([lang=hi],[lang=mr]) .head nav{gap:1.6vw}
+html:is([lang=hi],[lang=mr]) .guide-page .page-title{font-size:clamp(34px,6vw,85px)}
+html:is([lang=hi],[lang=mr]) .head .btn{padding-inline:1em}
+html:is([lang=hi],[lang=mr]) .brand small{margin-top:0;font-size:.48em}
+@media(max-width:940px){
+ .head #menu .jf-language{margin:14px 0}
+ html:is([lang=hi],[lang=mr]) .lead h1{font-size:15vw}
+ html:is([lang=hi],[lang=mr]) .meet h1{font-size:12vw}
+ html:is([lang=hi],[lang=mr]) :is(.hero .l1,.hero .l2){font-size:10vw}
+}
+@media(max-width:600px){
+ .guide-bar:has(.jf-language){flex-wrap:wrap;padding-block:12px;gap:8px}
+ .guide-bar .jf-language{order:1;font-size:13px}
+ html:is([lang=hi],[lang=mr]) .head .btn{font-size:12px;white-space:normal}
+ html:is([lang=hi],[lang=mr]) .head .brand span{font-size:17px}
+ html:is([lang=hi],[lang=mr]) .head .brand img{width:30px}
+ html:is([lang=hi],[lang=mr]) .btn{white-space:normal;height:auto;min-height:46px;padding-block:10px}
+}
+
+.motto{font-weight:700}
+html:is([lang=hi],[lang=mr]) .motto{font-family:Mukta,sans-serif}
+.imprint .motto{font-size:clamp(18px,1.5vw,26px);color:var(--dim);margin-top:16px}

@@ -148,7 +148,7 @@
     setFirst(header,playing?'Fixtures & results':canEnter?'Register in app':'MyJalna app')
     const sportLink=$('header nav a:nth-child(2)')
     sportLink.href=sport?'?view=carnival#sports':'#sports'
-    const rulesLink=$('header nav a:last-child')
+    const rulesLink=$('header nav a:last-of-type')
     rulesLink.href=sport?'#format':'/sports-fest/rules/'
     guideLink.hidden=playing
     const deadline=fresh?v.stageLabel:'Check MyJalna for availability'

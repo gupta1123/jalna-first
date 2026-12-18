@@ -21,7 +21,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <link rel="stylesheet" href={base + '/landing/meet.css'} />
     <link rel="stylesheet" href={base + '/landing/guide.css'} />
     <title>Sports event · Jalna First</title>
-  </head>
+  <link rel="stylesheet" href="/sports-fest/landing/locale.css">
+<script is:inline src="/sports-fest/landing/messages.js"></script>
+<script is:inline data-react src="/sports-fest/landing/locale.js"></script>
+</head>
   <body class="fest guide-page">
     <App client:only="react" />
     <noscript>Please turn on JavaScript to load current event information, sports, fees, rules, fixtures and results.</noscript>

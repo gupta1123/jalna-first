@@ -39,6 +39,13 @@ export function LanguageGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
+    const sync = () => setLanguageState(initialLanguage());
+    window.addEventListener('pageshow', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('pageshow', sync);
+      window.removeEventListener('storage', sync);
+    };
   }, [language]);
 
   return (
@@ -50,7 +57,9 @@ export function LanguageGate({ children }: { children: ReactNode }) {
 
 function translate(language: Language, text: string, values?: Record<string, string | number>) {
   const key = text.trim();
-  const translated = language === 'en' ? key : messages.get(key)?.[language === 'mr' ? 0 : 1] ?? key;
+  const shared = (window as Window & { jalnaTranslate?: (value: string, lang: Language) => string }).jalnaTranslate?.(key, language);
+  const translated = language === 'en' ? key : shared && shared !== key ? shared :
+    messages.get(key)?.[language === 'mr' ? 0 : 1] ?? key;
   const formatted = values ? translated.replace(/\{(\w+)\}/g, (match, name) => String(values[name] ?? match)) : translated;
   if (!key) return text;
   return text.replace(key, () => formatted);

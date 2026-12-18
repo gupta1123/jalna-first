@@ -20,7 +20,7 @@ export default function MobileAppPage() {
 
       <p className="intro">{tr('Register in MyJalna')}</p>
       <div className="panel">
-        {live.loading && <p role="status">Loading steps…</p>}
+        {live.loading && <p role="status">{tr('Loading steps…')}</p>}
         {live.error && <button className="btn" onClick={live.reload}>{tr('Try again')}</button>}
         {(live.event?.registrationSteps||[]).map((step: {title: string; summary: string},index: number) => <p key={index}><b>{index+1}. {tr(step.title)}</b><br />{tr(step.summary)}</p>)}
         <div className="store-links">

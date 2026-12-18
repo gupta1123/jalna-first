@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { LanguageGate, languages, useLanguage } from './language';
 import { Bracket, SportMark } from './portal';
@@ -17,7 +18,7 @@ function Privacy() {
       <h3>{t('How information is used')}</h3>
       <p>{t('To identify entrants, check eligibility, prevent repeated entries and organise matches. Public brackets show entry names and results. Contact details, birth dates, photos and identity numbers are restricted.')}</p>
       <h3>{t('Storage and access')}</h3>
-      <p>Age proof and guardian consent documents are encrypted. Only the submitting account and authorised administrators can download them.</p>
+      <p>{t('Age proof and guardian consent documents are encrypted. Only the submitting account and authorised administrators can download them.')}</p>
       <h3>{t('Young participants')}</h3>
       <p>{t('Parent or guardian consent is required before submitting any under-18 player’s details and photo.')}</p>
     </div>
@@ -31,13 +32,16 @@ function EventPage({ page }: { page: string }) {
 
 function Guide() {
   const { language, setLanguage, t } = useLanguage();
+  useEffect(() => {
+    document.title = t('Jalna Sports Carnival');
+  }, [language]);
   const page = withoutBase(location.pathname).split('/')[1];
   const registration = ['mobile-app', 'register', 'login', 'dashboard', 'workflow'].includes(page);
   return <>
     <div className="guide-bar frame">
       <a className="guide-logo" href="/">
         <img src={withBase('/landing/mark.png')} width="46" height="46" alt="" />
-        <span>Jalna First<small>Citizen Forum</small></span>
+        <span>{t("Jalna First")}<small>{t("Citizen Forum")}</small></span>
       </a>
       <a className="inline" href={withBase('/')}><ArrowLeft size={18} />{t('Sports Carnival')}</a>
     </div>
