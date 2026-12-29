@@ -89,7 +89,6 @@ export default function MatchCentre({ page, live }: { page: 'fixtures' | 'result
     <nav className="mc-tabs" aria-label={t('Match centre')}>
       <a href="/fixtures/" aria-current={!results ? 'page' : undefined}>{t('Fixtures')}{!!matches.length && <small>{count(false)}</small>}</a>
       <a href="/results/" aria-current={results ? 'page' : undefined}>{t('Results')}{!!matches.length && <small>{count(true)}</small>}</a>
-      <span>{t('Refreshes every 15 seconds')}</span>
     </nav>
     {loading && <p className="mc-status" role="status">{t('Loading matches…')}</p>}
     {error && <div className="mc-status" role="alert">
