@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { publishedDraws, type PublishedDraw } from './matches';
 import { applyLiveSports } from './data';
 import { languages, useLanguage } from './language';
 import type { Sport } from './public-data';
@@ -51,8 +52,8 @@ function describe(site: Site | null, locale: string) {
   };
   const opens = event?.registration?.opensAt ? new Date(event.registration.opensAt) : null;
   const closes = event?.registration?.closesAt ? new Date(event.registration.closesAt) : null;
-  const outline = Array.isArray(event?.scheduleOutline) ? event.scheduleOutline : [];
-  const days = outline.flatMap((item: any) => {
+  const outline: { date: string; title?: string; summary?: string }[] = Array.isArray(event?.scheduleOutline) ? event.scheduleOutline : [];
+  const days = outline.flatMap(item => {
     const date = dateValue(item.date);
     return date ? [{ date: item.date, day: fmt(date, { day: '2-digit' }), weekday: fmt(date, { weekday: 'long' }), month: fmt(date, { month: 'long' }), title: item.title || '', summary: item.summary || '' }] : [];
   });
@@ -86,7 +87,7 @@ function describe(site: Site | null, locale: string) {
   };
 }
 
-export function useLiveSite() {
+export function useLiveSite(pageTitle = '') {
   const { language, t } = useLanguage();
   const locale = languages.find(item => item.code === language)?.locale || 'en-IN';
   const [state, setState] = useState({ site: cached, loading: !cached, error: '' });
@@ -105,9 +106,34 @@ export function useLiveSite() {
   }, []);
   const description = useMemo(() => describe(state.site, locale), [state.site, locale]);
   useEffect(() => {
-    if (description.name) document.title = [description.name, description.season].filter(Boolean).map(part => t(part)).join(' · ');
-  }, [description.name, description.season, language]);
+    if (description.name || pageTitle) document.title = [pageTitle, description.name || 'Jalna Sports Carnival', description.season].filter(Boolean).map(part => t(part)).join(' · ');
+  }, [pageTitle, description.name, description.season, language]);
   return { ...description, loading: state.loading, error: state.error, reload };
 }
 
 export type LiveSite = ReturnType<typeof useLiveSite>;
+
+// The schedule and both public match lists use the same published snapshot.
+export function usePublishedDraws() {
+  const [state, setState] = useState<{ draws: PublishedDraw[]; loading: boolean; error: boolean }>({
+    draws: [], loading: true, error: false,
+  });
+  const [revision, setRevision] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    let timer: ReturnType<typeof setTimeout>;
+    async function load() {
+      try {
+        const draws = publishedDraws(await getPublic('draws'));
+        if (alive) setState({ draws, loading: false, error: false });
+      } catch {
+        if (alive) setState(current => ({ ...current, loading: false, error: true }));
+      } finally {
+        if (alive) timer = setTimeout(load, 15_000);
+      }
+    }
+    load();
+    return () => { alive = false; clearTimeout(timer); };
+  }, [revision]);
+  return { ...state, retry: () => setRevision(value => value + 1) };
+}

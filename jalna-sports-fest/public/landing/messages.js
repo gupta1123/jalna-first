@@ -1,5 +1,7 @@
 // Published site text keyed by English copy. Values are Marathi, then Hindi.
 window.jalnaMessages = {
+  "View fixtures": ["सामने पहा", "मैच देखें"],
+  "View results": ["निकाल पहा", "परिणाम देखें"],
   "- A Nivia Size 5 ball will be used.": ["- एक निव्हिया आकार 5 बॉल वापरला जाईल.", "- निविया साइज 5 बॉल का इस्तेमाल किया जाएगा।"],
   "- A direct red card disqualifies the player from the entire tournament.": ["- थेट लाल कार्डामुळे खेळाडूला संपूर्ण स्पर्धेतून अपात्र ठरवले जाते.", "- सीधा लाल कार्ड खिलाड़ी को पूरे टूर्नामेंट से अयोग्य घोषित कर देता है।"],
   "- A goal cannot be scored directly from a goal kick.": ["- गोल किकवरून थेट गोल करता येत नाही.", "- गोल किक से सीधे गोल नहीं किया जा सकता।"],

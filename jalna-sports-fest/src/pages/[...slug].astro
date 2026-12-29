@@ -4,9 +4,10 @@ import App from '../carnival/App';
 
 // The Carnival landing page is served by index.html. Keep the existing React subpages.
 export function getStaticPaths() {
-  const routes = ['about', 'sports', 'schedule', 'rules', 'workflow', 'privacy', 'mobile-app', 'register', 'login', 'dashboard'];
+  const routes = ['about', 'sports', 'schedule', 'fixtures', 'results', 'rules', 'workflow', 'privacy', 'mobile-app', 'register', 'login', 'dashboard'];
   return routes.map((slug) => ({ params: { slug } }));
 }
+const matchPage = Astro.params.slug === 'fixtures' || Astro.params.slug === 'results' ? Astro.params.slug : null;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <!doctype html>
@@ -20,7 +21,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <link rel="stylesheet" href={base + '/landing/styles.css'} />
     <link rel="stylesheet" href={base + '/landing/meet.css'} />
     <link rel="stylesheet" href={base + '/landing/guide.css'} />
-    <title>Sports event · Jalna First</title>
+    <title>{matchPage ? (matchPage === 'fixtures' ? 'Fixtures' : 'Results') + ' · Jalna Sports Carnival' : 'Sports event · Jalna First'}</title>
+    {matchPage && <link rel="canonical" href={`https://jalnafirst.in/${matchPage}/`} />}
   <link rel="stylesheet" href="/sports-fest/landing/locale.css">
 <script is:inline src="/sports-fest/landing/messages.js"></script>
 <script is:inline data-react src="/sports-fest/landing/locale.js"></script>

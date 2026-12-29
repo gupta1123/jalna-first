@@ -198,3 +198,6 @@ header:has(nav.open){color:white}
 .meet .switcher{left:-1%;bottom:16%}
 }
 @media(max-width:375px){.p0{top:22%}.meet .switcher{bottom:16%}}
+
+.fest .fixtureRow .inline { color: #ffab87; margin-inline-start: 14px; min-height: 44px; }
+.fest .fixtureRow .inline:hover { color: white; text-decoration: underline; }

@@ -30,4 +30,9 @@ for (const site of sites) {
   await cp(join(root, site.name, 'dist'), destination, { recursive: true });
 }
 
-console.log('Combined site ready: / for Jalna First, /events for Upcoming and Past Events, /industrial-summit for the Industrial Summit and /sports-fest for the Sports Carnival.');
+// The match pages use the Carnival's assets but have short, shareable URLs.
+for (const route of ['fixtures', 'results']) {
+  await cp(join(publishDirectory, 'sports-fest', route), join(publishDirectory, route), { recursive: true });
+}
+
+console.log('Combined site ready: / for Jalna First, /events for Upcoming and Past Events, /industrial-summit for the Industrial Summit and /sports-fest for the Sports Carnival, including /fixtures and /results.');

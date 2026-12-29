@@ -1,9 +1,9 @@
-import { useEffect, useState, type ComponentType } from 'react';
+import { useState, type ComponentType } from 'react';
 import { ArrowUpRight, ArrowRight, CalendarDays, MapPin, Plus, Search, ShieldCheck } from 'lucide-react';
 import Link from './site-link';
 import { asset } from './base';
 import { useLanguage } from './language';
-import { getPublic, type LiveSite } from './live';
+import { usePublishedDraws, type LiveSite } from './live';
 import { formatAmount, rosterLabel, type Category } from './public-data';
 import './public-pages.css';
 
@@ -92,20 +92,11 @@ function Rules({ live, SportMark }: Pick<Props, 'live' | 'SportMark'>) {
 function Schedule({ live, Bracket }: Pick<Props, 'live' | 'Bracket'>) {
   const { t: tr } = useLanguage();
   const [filter, setFilter] = useState('');
-  const [state, setState] = useState<{ draws: any[]; loading: boolean; error: boolean }>({ draws: [], loading: true, error: false });
-  useEffect(() => {
-    let alive = true;
-    const load = () => getPublic('draws').then(payload => {
-      if (!Array.isArray(payload.draws)) throw new Error('Missing draws');
-      if (alive) setState({ draws: payload.draws, loading: false, error: false });
-    }).catch(() => { if (alive) setState(current => ({ ...current, loading: false, error: true })); });
-    load();
-    const timer = setInterval(load, 15_000);
-    return () => { alive = false; clearInterval(timer); };
-  }, []);
+  const state = usePublishedDraws();
   const shown = state.draws.filter(draw => !filter || draw.event?.startsWith(`${filter}|`));
   return <main className="section">
     <p className="eyebrow">{tr('FOLLOW THE ACTION')}</p><h1 className="page-title">{tr('Fixtures & results')}</h1>
+    <div className="chips"><a className="btn" href="/fixtures/">{tr('Fixtures')}</a><a className="btn" href="/results/">{tr('Results')}</a></div>
     <EventFacts live={live} />
     {live.days.length > 0 && <div className="day-grid">{live.days.map(day => <article key={day.date}><span className="eyebrow">{day.weekday} / {day.month}</span><strong>{day.day}</strong><h3>{tr(day.title)}</h3><p>{tr(day.summary)}</p></article>)}</div>}
     <div className="section-heading"><h2>{tr('Published draws.')}</h2><select aria-label={tr('Filter fixtures by sport')} value={filter} onChange={event => setFilter(event.target.value)}><option value="">{tr('All sports')}</option>{live.sports.map(sport => <option key={sport.name} value={sport.name}>{tr(sport.name)}</option>)}</select></div>

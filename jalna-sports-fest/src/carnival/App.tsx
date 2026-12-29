@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import { LanguageGate, languages, useLanguage } from './language';
 import { Bracket, SportMark } from './portal';
 import MobileAppPage from './mobile-app';
+import MatchCentre from './match-centre';
 import PublicPages from './public-pages';
 import { useLiveSite } from './live';
 import { withBase, withoutBase } from './base';
@@ -26,16 +27,17 @@ function Privacy() {
 }
 
 function EventPage({ page }: { page: string }) {
-  const live = useLiveSite();
+  const live = useLiveSite(page === 'fixtures' ? 'Fixtures' : page === 'results' ? 'Results' : '');
+  if (page === 'fixtures' || page === 'results') return <MatchCentre page={page} live={live} />;
   return <PublicPages page={page} live={live} SportMark={SportMark} Bracket={Bracket} />;
 }
 
 function Guide() {
   const { language, setLanguage, t } = useLanguage();
-  useEffect(() => {
-    document.title = t('Jalna Sports Carnival');
-  }, [language]);
   const page = withoutBase(location.pathname).split('/')[1];
+  useEffect(() => {
+    if (page !== 'fixtures' && page !== 'results') document.title = t('Jalna Sports Carnival');
+  }, [language, page]);
   const registration = ['mobile-app', 'register', 'login', 'dashboard', 'workflow'].includes(page);
   return <>
     <div className="guide-bar frame">
@@ -49,7 +51,8 @@ function Guide() {
     <footer className="guide-links"><div className="frame">
       <a href="/">{t('Back to the forum')}</a>
       <a href={withBase('/#sports')}>{t('Sports & fees')}</a>
-      <a href={withBase('/schedule/')}>{t('Fixtures & results')}</a>
+      <a href="/fixtures/">{t('Fixtures')}</a>
+      <a href="/results/">{t('Results')}</a>
       <a href={withBase('/rules/')}>{t('Rules & formats')}</a>
       <a href={withBase('/register/')}>{t('How to register')}</a>
       <a href={withBase('/privacy/')}>{t('Privacy & data')}</a>
